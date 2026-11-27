@@ -1,0 +1,31 @@
+# Preview files (ไม่ต้อง deploy ขึ้น Git)
+logo-preview.html
+business-card.html
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Backup files
+*.backup
+*-backup.*
+*-old.*
+
+# Temp files
+*.tmp
+*.log
+
+# Node modules
+node_modules/
+
+# Env files
+.env
+.env.local
