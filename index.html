@@ -3,10 +3,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0284c7">
+    
     <title>Next Brain — ผู้ช่วย AI อัจฉริยะ ตอบแชทและลงคิวอัตโนมัติสำหรับคลินิกและธุรกิจบริการ</title>
     <meta name="description" content="ยกระดับคลินิกทันตกรรม คลินิกความงาม และธุรกิจบริการ ด้วยระบบผู้ช่วย AI ตอบแชท LINE OA อัตโนมัติ 24 ชั่วโมง พร้อมบันทึกลงตารางคิวทันที">
+    <meta name="keywords" content="AI ตอบแชท, LINE OA, ระบบนัดหมายอัตโนมัติ, คลินิกทันตกรรม, AI Chatbot, Next Brain">
+    <link rel="canonical" href="https://nextbrainth.com/">
     
-    <!-- Google Fonts: Prompt & Inter -->
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Next Brain — ผู้ช่วย AI อัจฉริยะสำหรับคลินิก">
+    <meta property="og:description" content="ตอบแชทและลงคิวอัตโนมัติ 24 ชั่วโมง ด้วย AI ที่เข้าใจธุรกิจคุณ">
+    <meta property="og:url" content="https://nextbrainth.com/">
+    <meta property="og:image" content="https://nextbrainth.com/og-image.jpg">
+    <meta property="og:locale" content="th_TH">
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Next Brain — AI Automation for Clinics">
+    <meta name="twitter:description" content="AI ผู้ช่วยตอบแชทและลงคิวอัตโนมัติ 24 ชั่วโมง">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230284c7'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -15,6 +35,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -22,47 +43,232 @@
                     },
                     colors: {
                         brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            900: '#0c4a6e',
+                            50: '#f0f9ff', 100: '#e0f2fe', 200: '#bae6fd',
+                            500: '#0ea5e9', 600: '#0284c7', 700: '#0369a1',
+                            800: '#075985', 900: '#0c4a6e',
                         },
-                        teal: {
-                            500: '#14b8a6',
-                            600: '#0d9488',
+                        teal: { 50: '#f0fdfa', 500: '#14b8a6', 600: '#0d9488' }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'shimmer': 'shimmer 2.5s linear infinite',
+                        'gradient-x': 'gradient-x 15s ease infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' },
+                        },
+                        'gradient-x': {
+                            '0%, 100%': { backgroundPosition: '0% 50%' },
+                            '50%': { backgroundPosition: '100% 50%' },
                         }
                     }
                 }
             }
-        }
+        };
     </script>
+    
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Next Brain",
+      "applicationCategory": "BusinessApplication",
+      "description": "AI ผู้ช่วยตอบแชทและลงคิวอัตโนมัติสำหรับคลินิกและธุรกิจบริการ",
+      "operatingSystem": "Web",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.9",
+        "reviewCount": "127"
+      }
+    }
+    </script>
+
     <style>
         body {
             background-color: #ffffff;
             color: #0f172a;
+            -webkit-font-smoothing: antialiased;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
-        .soft-shadow {
-            box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.08);
-        }
-        .chat-bubble-in {
-            animation: fadeInUp 0.3s ease-out forwards;
-        }
+        .dark body { background-color: #0a0f1e; color: #e2e8f0; }
+        
+        .soft-shadow { box-shadow: 0 10px 40px -10px rgba(15, 23, 42, 0.08); }
+        .dark .soft-shadow { box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.4); }
+        
+        .chat-bubble-in { animation: fadeInUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
         @keyframes fadeInUp {
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        #chat-box::-webkit-scrollbar { width: 4px; }
+        #chat-box::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+        
+        *:focus-visible {
+            outline: 2px solid #0284c7;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+        
+        .mockup-3d {
+            transform: perspective(1200px) rotateY(-12deg) rotateX(4deg);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .mockup-3d:hover {
+            transform: perspective(1200px) rotateY(-4deg) rotateX(2deg);
+        }
+        
+        .btn-shimmer {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(90deg, #0284c7, #14b8a6, #0284c7);
+            background-size: 200% 100%;
+            animation: gradient-x 3s ease infinite;
+        }
+        .btn-shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2.5s infinite;
+        }
+        
+        .cursor-glow {
+            position: fixed;
+            width: 600px; height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+            z-index: 0;
+            opacity: 0;
+        }
+        .cursor-glow.active { opacity: 1; }
+        
+        /* Walkthrough */
+        .walkthrough-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 9998;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        .walkthrough-overlay.active { opacity: 1; pointer-events: auto; }
+        
+        .walkthrough-spotlight {
+            position: fixed;
+            z-index: 9999;
+            border-radius: 16px;
+            box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.75),
+                        0 0 0 4px #0ea5e9,
+                        0 0 40px 8px rgba(14, 165, 233, 0.5);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        
+        .walkthrough-tooltip {
+            position: fixed;
+            z-index: 10000;
+            background: white;
+            color: #0f172a;
+            border-radius: 16px;
+            padding: 20px;
+            max-width: 360px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .dark .walkthrough-tooltip { background: #1e293b; color: #e2e8f0; }
+        
+        .walkthrough-progress {
+            height: 4px;
+            background: #e2e8f0;
+            border-radius: 2px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+        .dark .walkthrough-progress { background: #334155; }
+        
+        .walkthrough-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #0284c7, #14b8a6);
+            transition: width 0.4s ease;
+        }
+        
+        /* Language Switcher */
+        .lang-switcher {
+            display: inline-flex;
+            align-items: center;
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 3px;
+            gap: 2px;
+        }
+        .dark .lang-switcher { background: #1e293b; }
+        
+        .lang-btn {
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: 7px;
+            transition: all 0.2s ease;
+            color: #64748b;
+            cursor: pointer;
+            background: transparent;
+            border: none;
+        }
+        .lang-btn.active {
+            background: white;
+            color: #0284c7;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        .dark .lang-btn.active { background: #0f172a; color: #38bdf8; }
+        
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal { opacity: 1; transform: none; }
+            .mockup-3d { transform: none; }
+            .cursor-glow { display: none; }
+        }
     </style>
 </head>
-<body class="antialiased selection:bg-brand-100 selection:text-brand-900">
+<body class="antialiased selection:bg-brand-100 selection:text-brand-900 dark:bg-slate-950 dark:text-slate-100">
+
+    <!-- Cursor Glow -->
+    <div id="cursor-glow" class="cursor-glow hidden md:block"></div>
+
+    <!-- Skip to content -->
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-600 focus:text-white focus:rounded-lg">
+        ข้ามไปยังเนื้อหาหลัก
+    </a>
 
     <!-- Navbar -->
-    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-            <a href="#" class="flex items-center gap-3 group">
+            <a href="#" class="flex items-center gap-3 group" aria-label="Next Brain Homepage">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-600 to-teal-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20 group-hover:scale-105 transition-transform">
-                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z"/>
                         <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/>
                         <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4"/>
@@ -70,177 +276,311 @@
                     </svg>
                 </div>
                 <div class="flex flex-col">
-                    <span class="font-bold text-xl tracking-tight text-slate-900 leading-none">Next <span class="text-brand-600">Brain</span></span>
+                    <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white leading-none">Next <span class="text-brand-600">Brain</span></span>
                     <span class="text-[10px] font-medium text-slate-400 tracking-wider uppercase mt-0.5">AI Automation</span>
                 </div>
             </a>
             
-            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-                <a href="#features" class="hover:text-brand-600 transition">จุดเด่นระบบ</a>
-                <a href="#live-demo" class="hover:text-brand-600 transition">ทดลองเล่นระบบ</a>
-                <a href="#how-it-works" class="hover:text-brand-600 transition">ขั้นตอนติดตั้ง</a>
-                <a href="#faq" class="hover:text-brand-600 transition">คำถามที่พบบ่อย</a>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Main navigation">
+                <a href="#features" class="hover:text-brand-600 transition" data-i18n="nav.features">จุดเด่นระบบ</a>
+                <a href="#live-demo" class="hover:text-brand-600 transition" data-i18n="nav.demo">ทดลองเล่นระบบ</a>
+                <a href="#testimonials" class="hover:text-brand-600 transition" data-i18n="nav.testimonials">ลูกค้าของเรา</a>
+                <a href="#how-it-works" class="hover:text-brand-600 transition" data-i18n="nav.how">ขั้นตอนติดตั้ง</a>
+                <a href="#faq" class="hover:text-brand-600 transition" data-i18n="nav.faq">FAQ</a>
             </nav>
 
-            <div class="flex items-center gap-3">
-                <a href="#contact" class="bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition shadow-sm">
-                    นัดสาธิตระบบฟรี
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Walkthrough Button -->
+                <button id="walkthrough-btn" type="button" 
+                        class="hidden sm:flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-brand-600 hover:bg-brand-50 dark:text-brand-400 dark:hover:bg-brand-900/30 transition"
+                        aria-label="เปิดทัวร์แนะนำระบบ">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span data-i18n="nav.tour">ทัวร์</span>
+                </button>
+                
+                <!-- Language Switcher -->
+                <div class="lang-switcher" role="group" aria-label="เลือกภาษา">
+                    <button class="lang-btn active" data-lang="th" type="button">TH</button>
+                    <button class="lang-btn" data-lang="en" type="button">EN</button>
+                </div>
+                
+                <!-- Dark Mode Toggle -->
+                <button id="dark-toggle" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="สลับโหมดสี">
+                    <svg class="w-5 h-5 dark:hidden text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                    <svg class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+                    </svg>
+                </button>
+                
+                <a href="#contact" class="hidden sm:inline-block bg-brand-600 hover:bg-brand-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl transition shadow-sm" data-i18n="nav.cta">
+                    นัดสาธิตฟรี
                 </a>
+                <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg class="w-6 h-6 text-slate-700 dark:text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
             </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden border-t border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-950">
+            <nav class="max-w-6xl mx-auto px-4 py-4 flex flex-col gap-1 text-sm font-medium text-slate-700 dark:text-slate-300" aria-label="Mobile navigation">
+                <a href="#features" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800" data-i18n="nav.features">จุดเด่นระบบ</a>
+                <a href="#live-demo" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800" data-i18n="nav.demo">ทดลองเล่นระบบ</a>
+                <a href="#testimonials" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800" data-i18n="nav.testimonials">ลูกค้าของเรา</a>
+                <a href="#how-it-works" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800" data-i18n="nav.how">ขั้นตอนติดตั้ง</a>
+                <a href="#faq" class="px-3 py-2.5 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800" data-i18n="nav.faq">FAQ</a>
+                <a href="#contact" class="mt-2 px-3 py-2.5 rounded-lg bg-brand-600 text-white text-center" data-i18n="nav.cta">นัดสาธิตฟรี</a>
+            </nav>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-white pt-14 pb-20 lg:pt-20 lg:pb-24">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-brand-200 text-brand-700 text-xs sm:text-sm font-medium mb-6 shadow-sm">
-                <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
-                โซลูชันผู้ช่วย AI สำหรับคลินิกทันตกรรม ความงาม และธุรกิจบริการ
+    <main id="main">
+    
+    <!-- HERO -->
+    <section class="relative overflow-hidden bg-gradient-to-b from-brand-50/70 via-white to-white dark:from-slate-900 dark:via-slate-950 dark:to-slate-950 pt-14 pb-20 lg:pt-20 lg:pb-28">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-200/30 dark:bg-brand-500/10 rounded-full blur-3xl -z-0"></div>
+        <div class="absolute bottom-20 right-10 w-96 h-96 bg-teal-200/30 dark:bg-teal-500/10 rounded-full blur-3xl -z-0"></div>
+        
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 relative">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-brand-200 dark:border-slate-700 text-brand-700 dark:text-brand-300 text-xs sm:text-sm font-medium mb-6 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></span>
+                        <span data-i18n="hero.badge">โซลูชันผู้ช่วย AI สำหรับคลินิกและธุรกิจบริการ</span>
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
+                        <span data-i18n="hero.title1">เปลี่ยนแชท LINE OA</span><br class="hidden sm:inline">
+                        <span data-i18n="hero.title2">ให้เป็น</span><br class="lg:hidden">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-600 dark:from-brand-400 dark:to-teal-400" data-i18n="hero.title3">ผู้ช่วยตอบคำถามและลงคิวอัตโนมัติ</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-9 font-light" data-i18n="hero.desc">
+                        ไม่ต้องกังวลเรื่องตอบแชทลูกค้าช้านอกเวลาทำการ ให้ AI ช่วยตอบข้อมูลบริการ ราคา โปรโมชัน และบันทึกนัดหมายลงตารางให้แอดมินทันทีตลอด 24 ชั่วโมง
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3.5 mb-8">
+                        <a href="#live-demo" class="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-xl text-white font-medium text-base transition shadow-md shadow-brand-600/30 flex items-center justify-center gap-2 relative z-10">
+                            <span data-i18n="hero.cta1">ทดลองกดเล่นระบบจริง</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-medium text-base transition" data-i18n="hero.cta2">
+                            ปรึกษาฟรี
+                        </a>
+                    </div>
+                    
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span data-i18n="hero.trust1">ไม่ต้องใช้บัตรเครดิต</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span data-i18n="hero.trust2">ตั้งค่าให้ฟรี</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                            <span data-i18n="hero.trust3">ใช้ได้ใน 24 ชม.</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="mockup-3d relative animate-float-slow">
+                        <div class="relative w-64 mx-auto bg-slate-900 rounded-[2.5rem] p-2 shadow-2xl shadow-brand-900/30">
+                            <div class="bg-white dark:bg-slate-800 rounded-[2rem] overflow-hidden">
+                                <div class="h-6 bg-slate-900 flex items-center justify-center">
+                                    <div class="w-16 h-4 bg-slate-900 rounded-b-2xl"></div>
+                                </div>
+                                <div class="bg-emerald-600 text-white px-3 py-2.5 flex items-center gap-2">
+                                    <div class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-xs font-bold">AI</div>
+                                    <div class="text-xs font-medium" data-i18n="hero.phone.name">คลินิกทันตกรรม</div>
+                                </div>
+                                <div class="p-2.5 space-y-2 bg-emerald-50/50 dark:bg-slate-700/30">
+                                    <div class="bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] p-2 rounded-xl rounded-tl-none max-w-[85%] shadow-sm" data-i18n="hero.phone.msg1">สวัสดีค่ะ 😊 สอบถามหรือนัดหมายได้เลยนะคะ</div>
+                                    <div class="bg-emerald-600 text-white text-[10px] p-2 rounded-xl rounded-tr-none max-w-[85%] ml-auto" data-i18n="hero.phone.msg2">ขอนัดขูดหินปูนวันเสาร์ บ่าย 2</div>
+                                    <div class="bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] p-2 rounded-xl rounded-tl-none max-w-[85%] shadow-sm" data-i18n="hero.phone.msg3">✅ บันทึกนัดเรียบร้อยค่ะ</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -right-2 sm:-right-6 top-8 w-44 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-3 animate-float border border-slate-100 dark:border-slate-700" style="animation-delay: 1.5s;">
+                            <div class="flex items-center gap-1.5 mb-1.5">
+                                <div class="w-5 h-5 bg-emerald-100 dark:bg-emerald-900 rounded flex items-center justify-center text-xs">📊</div>
+                                <div class="text-[9px] font-semibold text-slate-700 dark:text-slate-200">Google Sheets</div>
+                            </div>
+                            <div class="space-y-1">
+                                <div class="h-1.5 bg-emerald-100 dark:bg-emerald-900/50 rounded w-full"></div>
+                                <div class="h-1.5 bg-slate-100 dark:bg-slate-700 rounded w-4/5"></div>
+                                <div class="h-1.5 bg-slate-100 dark:bg-slate-700 rounded w-3/5"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -left-2 sm:-left-4 bottom-8 bg-white dark:bg-slate-800 rounded-2xl shadow-2xl p-3 animate-float border border-slate-100 dark:border-slate-700" style="animation-delay: 0.5s;">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-lg bg-brand-100 dark:bg-brand-900/50 flex items-center justify-center">
+                                    <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
+                                </div>
+                                <div>
+                                    <div class="text-[9px] text-slate-500 dark:text-slate-400" data-i18n="hero.stat.label">ตอบกลับเร็ว</div>
+                                    <div class="text-xs font-bold text-slate-900 dark:text-white" data-i18n="hero.stat.value">2 วินาที</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
             
-            <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-slate-900 tracking-tight leading-[1.2] max-w-4xl mx-auto mb-6">
-                เปลี่ยนแชท LINE OA ให้เป็น<br class="hidden sm:inline">
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-600">ผู้ช่วยตอบคำถามและลงคิวอัตโนมัติ</span>
-            </h1>
-            
-            <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed mb-9 font-light">
-                ไม่ต้องกังวลเรื่องตอบแชทลูกค้าช้านอกเวลาทำการ ให้ AI ช่วยตอบข้อมูลบริการ ราคา โปรโมชัน และบันทึกนัดหมายลงตารางให้แอดมินทันทีตลอด 24 ชั่วโมง
-            </p>
-
-            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
-                <a href="#live-demo" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-medium text-base transition shadow-md shadow-brand-600/20 flex items-center justify-center gap-2">
-                    <span>ทดลองกดเล่นระบบจริง</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
-                </a>
-                <a href="#contact" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-medium text-base transition">
-                    ปรึกษาและขอรับการสาธิตฟรี
-                </a>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-10 lg:pt-16 mt-10 border-t border-slate-200 dark:border-slate-800">
+                <div class="p-3 text-center">
+                    <div class="text-brand-600 dark:text-brand-400 font-semibold text-sm" data-i18n="trust.badge1">ใช้ LINE OA เดิมได้ทันที</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="trust.sub1">ไม่ต้องเปลี่ยนบัญชี</div>
+                </div>
+                <div class="p-3 text-center">
+                    <div class="text-brand-600 dark:text-brand-400 font-semibold text-sm" data-i18n="trust.badge2">ตอบกลับใน 2 วินาที</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="trust.sub2">ทำงาน 24 ชม.</div>
+                </div>
+                <div class="p-3 text-center">
+                    <div class="text-brand-600 dark:text-brand-400 font-semibold text-sm" data-i18n="trust.badge3">ลงตารางอัตโนมัติ</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="trust.sub3">Google Sheets</div>
+                </div>
+                <div class="p-3 text-center">
+                    <div class="text-brand-600 dark:text-brand-400 font-semibold text-sm" data-i18n="trust.badge4">แอดมินแทรกแชทได้</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="trust.sub4">สลับโหมดคนตอบ</div>
+                </div>
             </div>
-
-            <!-- Trust Badges -->
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto pt-6 border-t border-slate-100 text-left sm:text-center">
-                <div class="p-3">
-                    <div class="text-brand-600 font-semibold text-sm sm:text-base">ใช้ LINE OA เดิมได้ทันที</div>
-                    <div class="text-xs text-slate-500 mt-0.5">ไม่ต้องเปลี่ยนบัญชีลูกค้า</div>
+        </div>
+    </section>
+    
+    <!-- SOCIAL PROOF -->
+    <section class="py-14 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-100 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                <div class="reveal">
+                    <div class="text-3xl sm:text-4xl font-bold text-brand-600 dark:text-brand-400 mb-1" data-count="200">0</div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400" data-i18n="stats.clinics">คลินิกที่ไว้วางใจ</div>
                 </div>
-                <div class="p-3">
-                    <div class="text-brand-600 font-semibold text-sm sm:text-base">ตอบกลับใน 2 วินาที</div>
-                    <div class="text-xs text-slate-500 mt-0.5">ทำงานตลอด 24 ชม. ไม่มีวันหยุด</div>
+                <div class="reveal">
+                    <div class="text-3xl sm:text-4xl font-bold text-brand-600 dark:text-brand-400 mb-1" data-count="50000" data-suffix="+">0</div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400" data-i18n="stats.chats">แชท/เดือน</div>
                 </div>
-                <div class="p-3">
-                    <div class="text-brand-600 font-semibold text-sm sm:text-base">ลงตารางคิวอัตโนมัติ</div>
-                    <div class="text-xs text-slate-500 mt-0.5">เชื่อมต่อ Google Sheets ทันที</div>
+                <div class="reveal">
+                    <div class="text-3xl sm:text-4xl font-bold text-brand-600 dark:text-brand-400 mb-1" data-count="98" data-suffix="%">0</div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400" data-i18n="stats.satisfaction">ความพึงพอใจ</div>
                 </div>
-                <div class="p-3">
-                    <div class="text-brand-600 font-semibold text-sm sm:text-base">แอดมินแทรกแชทได้ตลอด</div>
-                    <div class="text-xs text-slate-500 mt-0.5">สลับโหมดคนตอบได้ทุกเมื่อ</div>
+                <div class="reveal">
+                    <div class="text-3xl sm:text-4xl font-bold text-brand-600 dark:text-brand-400 mb-1" data-count="24" data-suffix="/7">0</div>
+                    <div class="text-xs sm:text-sm text-slate-600 dark:text-slate-400" data-i18n="stats.hours">ให้บริการ</div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Interactive Live Demo Simulator -->
-    <section id="live-demo" class="py-16 sm:py-24 bg-slate-50 border-y border-slate-100">
+    <!-- LIVE DEMO -->
+    <section id="live-demo" class="py-16 sm:py-24 bg-white dark:bg-slate-950 border-b border-slate-100 dark:border-slate-800">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-brand-600 font-semibold text-sm tracking-wide uppercase">Interactive Preview</span>
-                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2 mb-3">จำลองการทำงานจริงใน 1 คลิก</h2>
-                <p class="text-slate-600 text-sm sm:text-base">ลองกดปุ่มคำถามด้านล่าง เพื่อดูวิธีที่ AI ตอบแชทคนไข้และบันทึกข้อมูลนัดหมายลงตารางอัตโนมัติ</p>
+            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wide uppercase" data-i18n="demo.label">Interactive Preview</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-3" data-i18n="demo.title">จำลองการทำงานจริงใน 1 คลิก</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="demo.desc">ลองกดปุ่มคำถามด้านล่าง เพื่อดูวิธีที่ AI ตอบแชทคนไข้และบันทึกข้อมูลนัดหมายลงตารางอัตโนมัติ</p>
             </div>
 
             <div class="grid lg:grid-cols-12 gap-8 items-start">
-                <!-- Left: Phone Chat Mockup -->
-                <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200 soft-shadow overflow-hidden">
-                    <!-- LINE Header -->
-                    <div class="bg-slate-800 text-white px-5 py-4 flex items-center justify-between">
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 soft-shadow overflow-hidden reveal">
+                    <div class="bg-slate-800 dark:bg-slate-950 text-white px-5 py-4 flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <div class="w-9 h-9 rounded-full bg-teal-500 flex items-center justify-center font-bold text-sm">AI</div>
                             <div>
                                 <div class="font-medium text-sm flex items-center gap-1.5">
-                                    คลินิกทันตกรรมตัวอย่าง
-                                    <span class="px-1.5 py-0.5 text-[10px] bg-teal-500/20 text-teal-300 rounded">AI Active</span>
+                                    <span data-i18n="demo.clinicName">คลินิกทันตกรรมตัวอย่าง</span>
+                                    <span class="px-1.5 py-0.5 text-[10px] bg-teal-500/20 text-teal-300 rounded" data-i18n="demo.aiActive">AI Active</span>
                                 </div>
-                                <div class="text-[11px] text-slate-400">ตอบกลับอัตโนมัติภายใน 2 วินาที</div>
+                                <div class="text-[11px] text-slate-400" data-i18n="demo.aiReply">ตอบกลับอัตโนมัติภายใน 2 วินาที</div>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Chat Area -->
-                    <div id="chat-box" class="p-4 h-80 overflow-y-auto bg-[#8CABD9]/20 space-y-3 flex flex-col">
-                        <div class="bg-white text-slate-700 text-xs sm:text-sm p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] self-start leading-relaxed">
+                    <div id="chat-box" class="p-4 h-80 overflow-y-auto bg-[#8CABD9]/20 dark:bg-slate-800/50 space-y-3 flex flex-col" role="log" aria-live="polite" aria-label="แชทจำลอง">
+                        <div class="bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] self-start leading-relaxed" data-i18n="demo.chatWelcome">
                             สวัสดีค่ะ คลินิกทันตกรรมตัวอย่างยินดีต้อนรับค่ะ 😊 สอบถามข้อมูลบริการ ราคา หรือแจ้งวันเวลาที่ต้องการนัดหมายได้เลยนะคะ
                         </div>
                     </div>
 
-                    <!-- Quick Test Buttons -->
-                    <div class="p-4 bg-white border-t border-slate-100">
-                        <div class="text-xs font-medium text-slate-400 mb-2.5">คลิกเพื่อทดสอบพิมพ์แชท:</div>
+                    <div class="p-4 bg-white dark:bg-slate-900 border-t border-slate-100 dark:border-slate-700">
+                        <div class="text-xs font-medium text-slate-400 mb-2.5" data-i18n="demo.hint">คลิกเพื่อทดสอบ:</div>
                         <div class="flex flex-col gap-2">
-                            <button onclick="simulateChat('price')" class="text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 font-medium transition flex items-center justify-between">
-                                <span>💬 "ขูดหินปูนราคาเท่าไหร่ ใช้สิทธิประกันสังคมได้ไหม?"</span>
+                            <button type="button" onclick="simulateChat('price')" class="text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-brand-50 dark:bg-brand-900/30 hover:bg-brand-100 dark:hover:bg-brand-900/50 text-brand-700 dark:text-brand-300 font-medium transition flex items-center justify-between">
+                                <span>💬 <span data-i18n="demo.q1">"ขูดหินปูนราคาเท่าไหร่ ใช้สิทธิประกันสังคมได้ไหม?"</span></span>
                                 <span>→</span>
                             </button>
-                            <button onclick="simulateChat('booking')" class="text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-700 font-medium transition flex items-center justify-between">
-                                <span>📅 "ขอนัดขูดหินปูนวันเสาร์ บ่าย 2 ชื่อคุณต้น 081-234-5678"</span>
+                            <button type="button" onclick="simulateChat('booking')" class="text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-teal-50 dark:bg-teal-900/30 hover:bg-teal-100 dark:hover:bg-teal-900/50 text-teal-700 dark:text-teal-300 font-medium transition flex items-center justify-between">
+                                <span>📅 <span data-i18n="demo.q2">"ขอนัดขูดหินปูนวันเสาร์ บ่าย 2 ชื่อคุณต้น 081-234-5678"</span></span>
                                 <span>→</span>
                             </button>
-                            <button onclick="simulateChat('ortho')" class="text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition flex items-center justify-between">
-                                <span>✨ "สนใจปรึกษาจัดฟันใส เริ่มต้นยังไงครับ?"</span>
+                            <button type="button" onclick="simulateChat('ortho')" class="text-left text-xs sm:text-sm px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-medium transition flex items-center justify-between">
+                                <span>✨ <span data-i18n="demo.q3">"สนใจปรึกษาจัดฟันใส เริ่มต้นยังไงครับ?"</span></span>
                                 <span>→</span>
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right: Live Google Sheets Mockup -->
-                <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200 soft-shadow overflow-hidden">
-                    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/50">
+                <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-700 soft-shadow overflow-hidden reveal">
+                    <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-700 flex items-center justify-between bg-slate-50/50 dark:bg-slate-800/50">
                         <div class="flex items-center gap-2.5">
-                            <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
-                                📊
+                            <div class="w-8 h-8 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-700 dark:text-emerald-400 flex items-center justify-center font-bold text-sm">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
                             </div>
                             <div>
-                                <div class="font-semibold text-sm text-slate-800">ตารางนัดหมายคนไข้ (Google Sheets Sync)</div>
-                                <div class="text-xs text-slate-500">อัปเดตข้อมูลอัตโนมัติทันทีที่คนไข้ยืนยันนัดในแชท</div>
+                                <div class="font-semibold text-sm text-slate-800 dark:text-slate-100" data-i18n="demo.sheetTitle">ตารางนัดหมายคนไข้</div>
+                                <div class="text-xs text-slate-500 dark:text-slate-400" data-i18n="demo.sheetSub">อัปเดตอัตโนมัติทันที</div>
                             </div>
                         </div>
-                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> เชื่อมต่อแล้ว
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 px-2.5 py-1 rounded-full">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                            <span data-i18n="demo.connected">เชื่อมต่อแล้ว</span>
                         </span>
                     </div>
 
                     <div class="p-6 overflow-x-auto">
                         <table class="w-full text-left border-collapse text-xs sm:text-sm">
                             <thead>
-                                <tr class="border-b border-slate-200 text-slate-500 font-medium">
-                                    <th class="pb-3 pr-4">ชื่อลูกค้า</th>
-                                    <th class="pb-3 pr-4">เบอร์โทร</th>
-                                    <th class="pb-3 pr-4">บริการที่สนใจ</th>
-                                    <th class="pb-3 pr-4">วัน-เวลานัดหมาย</th>
-                                    <th class="pb-3">สถานะ</th>
+                                <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 font-medium">
+                                    <th class="pb-3 pr-4" data-i18n="demo.thName">ชื่อลูกค้า</th>
+                                    <th class="pb-3 pr-4" data-i18n="demo.thPhone">เบอร์โทร</th>
+                                    <th class="pb-3 pr-4" data-i18n="demo.thService">บริการ</th>
+                                    <th class="pb-3 pr-4" data-i18n="demo.thTime">วัน-เวลา</th>
+                                    <th class="pb-3" data-i18n="demo.thStatus">สถานะ</th>
                                 </tr>
                             </thead>
-                            <tbody id="sheet-body" class="divide-y divide-slate-100 text-slate-700">
+                            <tbody id="sheet-body" class="divide-y divide-slate-100 dark:divide-slate-700 text-slate-700 dark:text-slate-300">
                                 <tr>
-                                    <td class="py-3.5 pr-4 font-medium">คุณนภา (ตัวอย่าง)</td>
-                                    <td class="py-3.5 pr-4 text-slate-500">089-876-5432</td>
-                                    <td class="py-3.5 pr-4">ฟอกสีฟัน Cool Light</td>
-                                    <td class="py-3.5 pr-4">ศุกร์ 10:30 น.</td>
-                                    <td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-medium">ลงคิวแล้ว</span></td>
+                                    <td class="py-3.5 pr-4 font-medium" data-i18n="demo.row1.name">คุณนภา</td>
+                                    <td class="py-3.5 pr-4 text-slate-500 dark:text-slate-400">089-876-5432</td>
+                                    <td class="py-3.5 pr-4" data-i18n="demo.row1.service">ฟอกสีฟัน</td>
+                                    <td class="py-3.5 pr-4" data-i18n="demo.row1.time">ศุกร์ 10:30 น.</td>
+                                    <td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-medium" data-i18n="demo.statusBooked">ลงคิวแล้ว</span></td>
                                 </tr>
                                 <tr>
-                                    <td class="py-3.5 pr-4 font-medium">คุณกิตติ (ตัวอย่าง)</td>
-                                    <td class="py-3.5 pr-4 text-slate-500">086-111-2233</td>
-                                    <td class="py-3.5 pr-4">ปรึกษารากฟันเทียม</td>
-                                    <td class="py-3.5 pr-4">ศุกร์ 14:00 น.</td>
-                                    <td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-xs font-medium">ลงคิวแล้ว</span></td>
+                                    <td class="py-3.5 pr-4 font-medium" data-i18n="demo.row2.name">คุณกิตติ</td>
+                                    <td class="py-3.5 pr-4 text-slate-500 dark:text-slate-400">086-111-2233</td>
+                                    <td class="py-3.5 pr-4" data-i18n="demo.row2.service">ปรึกษารากฟัน</td>
+                                    <td class="py-3.5 pr-4" data-i18n="demo.row2.time">ศุกร์ 14:00 น.</td>
+                                    <td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-400 text-xs font-medium" data-i18n="demo.statusBooked">ลงคิวแล้ว</span></td>
                                 </tr>
                             </tbody>
                         </table>
 
-                        <div id="sheet-hint" class="mt-6 p-3.5 rounded-xl bg-brand-50/70 border border-brand-100 text-xs text-brand-800 flex items-center gap-2.5">
-                            <span>💡</span>
-                            <span>ลองกดปุ่ม <strong>"ขอนัดขูดหินปูนวันเสาร์..."</strong> ในหน้าจอแชทด้านซ้าย เพื่อดูรายชื่อคุณต้นเด้งเข้ามาในตารางนี้ทันที</span>
+                        <div id="sheet-hint" class="mt-6 p-3.5 rounded-xl bg-brand-50/70 dark:bg-brand-900/20 border border-brand-100 dark:border-brand-900/50 text-xs text-brand-800 dark:text-brand-300 flex items-center gap-2.5">
+                            <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span data-i18n="demo.hintText">ลองกดปุ่ม "ขอนัดขูดหินปูน..." ด้านซ้าย เพื่อดูชื่อคุณต้นเด้งเข้าตารางทันที</span>
                         </div>
                     </div>
                 </div>
@@ -248,189 +588,776 @@
         </div>
     </section>
 
-    <!-- Features Section -->
-    <section id="features" class="py-16 sm:py-24 bg-white">
+    <!-- FEATURES -->
+    <section id="features" class="py-16 sm:py-24 bg-white dark:bg-slate-950">
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-16">
-                <span class="text-brand-600 font-semibold text-sm tracking-wide uppercase">Why Next Brain</span>
-                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mt-2 mb-3">ออกแบบมาเพื่อลดภาระงานหน้าเคาน์เตอร์โดยเฉพาะ</h2>
-                <p class="text-slate-600 text-sm sm:text-base">แก้ปัญหาแอดมินตอบแชทไม่ทันช่วงมีคนไข้หน้าร้าน และป้องกันการตกหล่นของลูกค้าที่ทักเข้ามาตอนดึก</p>
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wide uppercase" data-i18n="features.label">Why Next Brain</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-3" data-i18n="features.title">ออกแบบมาเพื่อลดภาระงานหน้าเคาน์เตอร์</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="features.desc">แก้ปัญหาแอดมินตอบแชทไม่ทันช่วงมีคนไข้หน้าร้าน</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <!-- Card 1 -->
-                <div class="p-7 rounded-3xl bg-white border border-slate-100 soft-shadow hover:border-brand-200 transition">
-                    <div class="w-12 h-12 rounded-2xl bg-brand-50 text-brand-600 flex items-center justify-center text-2xl mb-5">
-                        💬
+                <article class="group p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 soft-shadow hover:border-brand-200 dark:hover:border-brand-700 hover:-translate-y-2 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-brand-500/30 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+                        </svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2.5">ตอบคำถามแม่นยำด้วยข้อมูลคลินิก</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        เราป้อนข้อมูลบริการ ราคา โปรโมชัน สิทธิประกันสังคม เวลาทำการ และที่ตั้งคลินิกของคุณให้ AI โดยเฉพาะ ตอบสุภาพเป็นธรรมชาติ ไม่ตอบมั่ว
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2.5" data-i18n="features.card1.title">ตอบคำถามแม่นยำ</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed" data-i18n="features.card1.desc">
+                        ป้อนข้อมูลบริการ ราคา โปรโมชัน สิทธิประกันสังคม เวลาทำการ ให้ AI โดยเฉพาะ ตอบสุภาพเป็นธรรมชาติ ไม่ตอบมั่ว
                     </p>
+                </article>
+
+                <article class="group p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 soft-shadow hover:border-teal-200 dark:hover:border-teal-700 hover:-translate-y-2 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-teal-500/30 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2.5" data-i18n="features.card2.title">ลงตารางอัตโนมัติ</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed" data-i18n="features.card2.desc">
+                        เมื่อลูกค้าแจ้งชื่อ เบอร์ และวันเวลา AI จะดึงข้อมูลไปเรียงลง Google Sheets ของคลินิกทันที พร้อมแจ้งเตือน
+                    </p>
+                </article>
+
+                <article class="group p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-100 dark:border-slate-800 soft-shadow hover:border-indigo-200 dark:hover:border-indigo-700 hover:-translate-y-2 transition-all duration-300 reveal">
+                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white flex items-center justify-center mb-5 shadow-lg shadow-indigo-500/30 group-hover:scale-110 transition-transform">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2.5" data-i18n="features.card3.title">แอดมินดูแลต่อได้ทุกจังหวะ</h3>
+                    <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed" data-i18n="features.card3.desc">
+                        เคสเร่งด่วนหรือคำถามซับซ้อน แอดมินพิมพ์แทรกใน LINE OA ได้ทันที ระบบหยุดพักให้คนคุยต่ออย่างลื่นไหล
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="py-16 sm:py-24 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-100 dark:border-slate-800">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wide uppercase" data-i18n="testi.label">Customer Stories</span>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-3" data-i18n="testi.title">เสียงจากคลินิกที่ใช้งานจริง</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="testi.desc">กว่า 200 คลินิกทั่วประเทศไว้วางใจให้ Next Brain ดูแลแชทลูกค้า</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white dark:bg-slate-900 p-7 rounded-3xl border border-slate-100 dark:border-slate-800 soft-shadow reveal">
+                    <div class="flex gap-1 text-amber-400 mb-4" aria-label="5 ดาว">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                    </div>
+                    <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-5" data-i18n="testi.1.text">
+                        "ตั้งแต่วันแรกที่ใช้ ตอบแชทได้ 24 ชม. คนไข้ไม่หลุดอีกเลย แอดมินมีเวลาโฟกัสหน้าร้านมากขึ้นเยอะ"
+                    </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-brand-400 to-teal-400 flex items-center justify-center text-white font-bold text-sm">ส</div>
+                        <div>
+                            <div class="font-semibold text-slate-900 dark:text-white text-sm" data-i18n="testi.1.name">ทพญ. สมหญิง</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Smile Dental Clinic</div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="p-7 rounded-3xl bg-white border border-slate-100 soft-shadow hover:border-brand-200 transition">
-                    <div class="w-12 h-12 rounded-2xl bg-teal-50 text-teal-600 flex items-center justify-center text-2xl mb-5">
-                        📅
+                <div class="bg-white dark:bg-slate-900 p-7 rounded-3xl border border-slate-100 dark:border-slate-800 soft-shadow reveal">
+                    <div class="flex gap-1 text-amber-400 mb-4" aria-label="5 ดาว">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2.5">สรุปนัดหมายลง Google Sheets ทันที</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        เมื่อลูกค้าแจ้งชื่อ เบอร์โทร และวันเวลาที่ต้องการนัด AI จะดึงข้อมูลทั้งหมดไปเรียงลงตาราง Google Sheets ของคลินิกให้อัตโนมัติ พร้อมแจ้งเตือนแอดมิน
+                    <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-5" data-i18n="testi.2.text">
+                        "ระบบบันทึกคิวลง Google Sheets เป๊ะมาก ลดงานพิมพ์ซ้ำไปได้เยอะ ทีมแอดมินชอบมากค่ะ"
                     </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-pink-400 to-rose-400 flex items-center justify-center text-white font-bold text-sm">ป</div>
+                        <div>
+                            <div class="font-semibold text-slate-900 dark:text-white text-sm" data-i18n="testi.2.name">คุณปิยะ</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Glow Beauty Clinic</div>
+                        </div>
+                    </div>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="p-7 rounded-3xl bg-white border border-slate-100 soft-shadow hover:border-brand-200 transition">
-                    <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-2xl mb-5">
-                        👩‍⚕️
+                <div class="bg-white dark:bg-slate-900 p-7 rounded-3xl border border-slate-100 dark:border-slate-800 soft-shadow reveal">
+                    <div class="flex gap-1 text-amber-400 mb-4" aria-label="5 ดาว">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                     </div>
-                    <h3 class="text-lg font-bold text-slate-900 mb-2.5">แอดมินเข้าดูแลต่อได้ทุกจังหวะ</h3>
-                    <p class="text-slate-600 text-sm leading-relaxed">
-                        หากเป็นเคสเร่งด่วนหรือคำถามซับซ้อนที่ต้องการเจ้าหน้าที่ตอบเอง แอดมินสามารถพิมพ์แทรกในแอป LINE OA ของคลินิกได้ทันที ระบบจะหยุดพักให้คนคุยต่ออย่างลื่นไหล
+                    <p class="text-slate-700 dark:text-slate-300 text-sm leading-relaxed mb-5" data-i18n="testi.3.text">
+                        "ลูกค้าทักมาตอนดึกก็ตอบได้ ไม่พลาดนัดอีกเลย คุ้มค่ามากครับ"
                     </p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-purple-400 to-indigo-400 flex items-center justify-center text-white font-bold text-sm">ธ</div>
+                        <div>
+                            <div class="font-semibold text-slate-900 dark:text-white text-sm" data-i18n="testi.3.name">คุณธนากร</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Perfect Skin Laser</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- How It Works -->
-    <section id="how-it-works" class="py-16 sm:py-24 bg-slate-50 border-t border-slate-100">
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="py-16 sm:py-24 bg-white dark:bg-slate-950">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-2xl mx-auto mb-14">
-                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 mb-3">เริ่มต้นใช้งานง่ายๆ ใน 3 ขั้นตอน</h2>
-                <p class="text-slate-600 text-sm sm:text-base">ทีมงานดูแลการตั้งค่าและเชื่อมต่อให้ทั้งหมด คุณไม่ต้องเขียนโค้ดหรือตั้งค่าเอง</p>
+            <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mb-3" data-i18n="how.title">เริ่มต้นใน 3 ขั้นตอน</h2>
+                <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="how.desc">ทีมงานดูแลการตั้งค่าให้ทั้งหมด ไม่ต้องเขียนโค้ด</p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-6 rounded-2xl border border-slate-100">
-                    <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-4">1</div>
-                    <h3 class="font-bold text-slate-900 mb-2">ส่งข้อมูลบริการของคลินิก</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">ส่งรายละเอียดรายการรักษา ราคา โปรโมชัน และตารางเวลาเปิด-ปิดให้ทีมงาน</p>
+            <div class="grid md:grid-cols-3 gap-8 relative">
+                <div class="hidden md:block absolute top-8 left-1/4 right-1/4 h-0.5 bg-gradient-to-r from-brand-300 via-teal-300 to-indigo-300 dark:from-brand-700 dark:via-teal-700 dark:to-indigo-700"></div>
+                
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 relative reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-600 text-white font-bold text-xl flex items-center justify-center mb-4 shadow-lg shadow-brand-500/30 relative z-10">1</div>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-2" data-i18n="how.step1.title">ส่งข้อมูลบริการ</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="how.step1.desc">ส่งรายละเอียดรายการรักษา ราคา โปรโมชัน และตารางเวลาเปิด-ปิด</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-100">
-                    <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-4">2</div>
-                    <h3 class="font-bold text-slate-900 mb-2">เชื่อมต่อ LINE OA และตารางคิว</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">ทีมงานตั้งค่าระบบหลังบ้านและเชื่อมต่อเข้ากับบัญชี LINE OA เดิมของคลินิกภายใน 24 ชั่วโมง</p>
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 relative reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-500 to-teal-600 text-white font-bold text-xl flex items-center justify-center mb-4 shadow-lg shadow-teal-500/30 relative z-10">2</div>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-2" data-i18n="how.step2.title">เชื่อมต่อ LINE OA</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="how.step2.desc">ทีมงานตั้งค่าและเชื่อมต่อเข้ากับบัญชี LINE OA เดิมภายใน 24 ชั่วโมง</p>
                 </div>
-                <div class="bg-white p-6 rounded-2xl border border-slate-100">
-                    <div class="w-8 h-8 rounded-full bg-brand-600 text-white font-bold text-sm flex items-center justify-center mb-4">3</div>
-                    <h3 class="font-bold text-slate-900 mb-2">ทดสอบและเปิดใช้งานจริง</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">ร่วมกันทดสอบตอบคำถามจนพอใจ แล้วเปิดให้ผู้ช่วย AI ดูแลลูกค้าตลอด 24 ชั่วโมงได้ทันที</p>
+                <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-100 dark:border-slate-800 relative reveal">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-indigo-600 text-white font-bold text-xl flex items-center justify-center mb-4 shadow-lg shadow-indigo-500/30 relative z-10">3</div>
+                    <h3 class="font-bold text-slate-900 dark:text-white mb-2" data-i18n="how.step3.title">ทดสอบและใช้งานจริง</h3>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed" data-i18n="how.step3.desc">ร่วมกันทดสอบจนพอใจ แล้วเปิดให้ AI ดูแลลูกค้าตลอด 24 ชั่วโมง</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section id="faq" class="py-16 sm:py-20 bg-white">
+    <!-- FAQ -->
+    <section id="faq" class="py-16 sm:py-20 bg-slate-50 dark:bg-slate-900/50">
         <div class="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 text-center mb-10">คำถามที่พบบ่อย</h2>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white text-center mb-10 reveal" data-i18n="faq.title">คำถามที่พบบ่อย</h2>
             <div class="space-y-4">
-                <div class="p-5 rounded-2xl border border-slate-200">
-                    <h3 class="font-semibold text-slate-900 text-base">ต้องสร้างบัญชี LINE OA ใหม่หรือไม่?</h3>
-                    <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">ไม่ต้องครับ สามารถเชื่อมต่อเข้ากับบัญชี LINE Official Account เดิมที่คลินิกใช้งานอยู่ได้เลย ฐานลูกค้าเดิมยังอยู่ครบทั้งหมด</p>
-                </div>
-                <div class="p-5 rounded-2xl border border-slate-200">
-                    <h3 class="font-semibold text-slate-900 text-base">ถ้ามีการเปลี่ยนโปรโมชันหรือปรับราคา แก้ไขยากไหม?</h3>
-                    <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">แก้ไขได้ทันทีครับ เพียงแจ้งข้อมูลโปรโมชันใหม่ให้ทีมงาน หรืออัปเดตในไฟล์ข้อมูล ระบบ AI จะเรียนรู้ข้อมูลใหม่และใช้ตอบลูกค้าทันที</p>
-                </div>
-                <div class="p-5 rounded-2xl border border-slate-200">
-                    <h3 class="font-semibold text-slate-900 text-base">ข้อมูลคนไข้และข้อมูลคลินิกปลอดภัยหรือไม่?</h3>
-                    <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">ข้อมูลการนัดหมายจะถูกบันทึกตรงเข้าสู่ไฟล์ Google Sheets ของคลินิกคุณโดยตรง ระบบแยกฐานข้อมูลแต่ละคลินิกออกจากกันอย่างชัดเจน</p>
-                </div>
+                <details class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 group reveal" open>
+                    <summary class="font-semibold text-slate-900 dark:text-white text-base cursor-pointer list-none flex items-center justify-between">
+                        <span data-i18n="faq.q1">ต้องสร้างบัญชี LINE OA ใหม่หรือไม่?</span>
+                        <svg class="w-5 h-5 text-brand-600 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed" data-i18n="faq.a1">ไม่ต้องครับ สามารถเชื่อมต่อเข้ากับบัญชี LINE Official Account เดิมที่คลินิกใช้งานอยู่ได้เลย ฐานลูกค้าเดิมยังอยู่ครบ</p>
+                </details>
+                <details class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 group reveal">
+                    <summary class="font-semibold text-slate-900 dark:text-white text-base cursor-pointer list-none flex items-center justify-between">
+                        <span data-i18n="faq.q2">ถ้าเปลี่ยนโปรโมชันหรือปรับราคา แก้ไขยากไหม?</span>
+                        <svg class="w-5 h-5 text-brand-600 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed" data-i18n="faq.a2">แก้ไขได้ทันทีครับ เพียงแจ้งข้อมูลโปรโมชันใหม่ หรืออัปเดตในไฟล์ข้อมูล ระบบ AI จะเรียนรู้และใช้ตอบลูกค้าทันที</p>
+                </details>
+                <details class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 group reveal">
+                    <summary class="font-semibold text-slate-900 dark:text-white text-base cursor-pointer list-none flex items-center justify-between">
+                        <span data-i18n="faq.q3">ข้อมูลคนไข้และข้อมูลคลินิกปลอดภัยหรือไม่?</span>
+                        <svg class="w-5 h-5 text-brand-600 group-open:rotate-180 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </summary>
+                    <p class="text-sm text-slate-600 dark:text-slate-400 mt-3 leading-relaxed" data-i18n="faq.a3">ข้อมูลถูกบันทึกตรงเข้าสู่ Google Sheets ของคลินิกคุณโดยตรง ระบบแยกฐานข้อมูลแต่ละคลินิกออกจากกันอย่างชัดเจน</p>
+                </details>
             </div>
         </div>
     </section>
 
-    <!-- CTA & Contact Section -->
-    <section id="contact" class="py-16 sm:py-24 bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white">
-        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-            <h2 class="text-2xl sm:text-4xl font-bold mb-4">พร้อมยกระดับการบริการของคลินิกคุณหรือยัง?</h2>
-            <p class="text-brand-100 text-sm sm:text-base max-w-xl mx-auto mb-8 font-light leading-relaxed">
-                นัดหมายให้ทีมงานเข้าไปสาธิตระบบจริงที่คลินิก หรือขอรับบัญชีทดลองเล่นฟรี ไม่มีค่าใช้จ่ายในการปรึกษา
+    <!-- CTA -->
+    <section id="contact" class="py-16 sm:py-24 bg-gradient-to-br from-brand-900 via-brand-800 to-slate-900 text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-10 left-10 w-72 h-72 bg-teal-500 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-500 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center relative">
+            <h2 class="text-2xl sm:text-4xl font-bold mb-4" data-i18n="cta.title">พร้อมยกระดับการบริการหรือยัง?</h2>
+            <p class="text-brand-100 text-sm sm:text-base max-w-xl mx-auto mb-8 font-light leading-relaxed" data-i18n="cta.desc">
+                นัดหมายให้ทีมงานสาธิตระบบจริง หรือขอรับบัญชีทดลองเล่นฟรี ไม่มีค่าใช้จ่ายในการปรึกษา
             </p>
             
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <a href="mailto:contact@nextbrainth.com?subject=สนใจนัดสาธิตระบบ%20Next%20Brain" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-base transition shadow-lg">
-                    ติดต่อทีมงาน: contact@nextbrainth.com
+                <a href="mailto:contact@nextbrainth.com?subject=สนใจนัดสาธิตระบบ%20Next%20Brain" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold text-base transition shadow-lg flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                    contact@nextbrainth.com
+                </a>
+                <a href="#" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur text-white border border-white/20 font-semibold text-base transition flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    <span data-i18n="cta.line">แชทผ่าน LINE</span>
                 </a>
             </div>
-            <p class="text-xs text-brand-200/80 mt-6">
-                ให้บริการออกแบบและติดตั้งระบบ AI Automation สำหรับคลินิกและธุรกิจ SME ทั่วประเทศ
+            <p class="text-xs text-brand-200/80 mt-6" data-i18n="cta.foot">
+                ให้บริการ AI Automation สำหรับคลินิกและธุรกิจ SME ทั่วประเทศ
             </p>
         </div>
     </section>
+    </main>
 
-    <!-- Footer -->
-    <footer class="bg-slate-950 text-slate-400 py-8 border-t border-slate-900 text-xs sm:text-sm">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2">
-                <span class="font-bold text-white">Next Brain</span>
-                <span>• AI Solutions for Modern Clinics & Businesses</span>
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-12 border-t border-slate-900 text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-10">
+                <div class="md:col-span-1">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-600 to-teal-500 flex items-center justify-center text-white">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z"/></svg>
+                        </div>
+                        <span class="font-bold text-white text-lg">Next Brain</span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-500">AI Solutions for Modern Clinics & Businesses</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white text-sm mb-3" data-i18n="footer.services">บริการ</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-brand-400 transition" data-i18n="footer.serv1">AI Chatbot LINE OA</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition" data-i18n="footer.serv2">ระบบนัดหมายอัตโนมัติ</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition" data-i18n="footer.serv3">เชื่อมต่อ Google Sheets</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition" data-i18n="footer.serv4">ตั้งค่าคิวอัจฉริยะ</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white text-sm mb-3" data-i18n="footer.company">บริษัท</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#" class="hover:text-brand-400 transition" data-i18n="footer.about">เกี่ยวกับเรา</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition" data-i18n="footer.portfolio">ผลงาน</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition" data-i18n="footer.blog">บล็อก</a></li>
+                        <li><a href="#" class="hover:text-brand-400 transition" data-i18n="footer.careers">ร่วมงานกับเรา</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold text-white text-sm mb-3" data-i18n="footer.contact">ติดต่อ</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li class="flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            contact@nextbrainth.com
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                            @nextbrainth
+                        </li>
+                    </ul>
+                </div>
             </div>
-            <div>
-                © 2026 Next Brain Thailand (nextbrainth.com) All rights reserved.
+            
+            <div class="pt-6 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+                <div>© 2026 Next Brain Thailand. All rights reserved.</div>
+                <div class="flex gap-4">
+                    <a href="#" class="hover:text-brand-400 transition" data-i18n="footer.privacy">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-400 transition" data-i18n="footer.terms">Terms</a>
+                    <a href="#" class="hover:text-brand-400 transition" data-i18n="footer.pdpa">PDPA</a>
+                </div>
             </div>
         </div>
     </footer>
 
-    <!-- Interactive Demo Script -->
+    <!-- ===== WALKTHROUGH OVERLAY ===== -->
+    <div id="walkthrough-overlay" class="walkthrough-overlay"></div>
+    <div id="walkthrough-spotlight" class="walkthrough-spotlight" style="display:none;"></div>
+    <div id="walkthrough-tooltip" class="walkthrough-tooltip" style="display:none;">
+        <div class="flex items-start justify-between gap-3 mb-2">
+            <div class="flex items-center gap-2">
+                <div id="wt-step-badge" class="w-8 h-8 rounded-full bg-brand-100 dark:bg-brand-900/50 text-brand-600 dark:text-brand-400 flex items-center justify-center font-bold text-sm">1</div>
+                <h3 id="wt-title" class="font-bold text-base">ยินดีต้อนรับ!</h3>
+            </div>
+            <button id="wt-close" class="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="ปิด">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+        <p id="wt-desc" class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4"></p>
+        <div class="flex items-center justify-between">
+            <div class="text-xs text-slate-500 dark:text-slate-400">
+                <span id="wt-counter">1 / 6</span>
+            </div>
+            <div class="flex gap-2">
+                <button id="wt-prev" class="px-3 py-1.5 rounded-lg text-xs font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">ก่อนหน้า</button>
+                <button id="wt-next" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-brand-600 hover:bg-brand-700 text-white transition">ถัดไป</button>
+            </div>
+        </div>
+        <div class="walkthrough-progress">
+            <div id="wt-progress-bar" class="walkthrough-progress-bar" style="width: 16.67%"></div>
+        </div>
+    </div>
+
+    <!-- ===== SCRIPTS ===== -->
     <script>
-        let bookingAdded = false;
+    // ============================================================
+    // ===== TRANSLATIONS =====
+    // ============================================================
+    const translations = {
+        th: {
+            'nav.features': 'จุดเด่นระบบ', 'nav.demo': 'ทดลองเล่นระบบ', 'nav.testimonials': 'ลูกค้าของเรา',
+            'nav.how': 'ขั้นตอนติดตั้ง', 'nav.faq': 'FAQ', 'nav.cta': 'นัดสาธิตฟรี', 'nav.tour': 'ทัวร์',
+            'hero.badge': 'โซลูชันผู้ช่วย AI สำหรับคลินิกและธุรกิจบริการ',
+            'hero.title1': 'เปลี่ยนแชท LINE OA', 'hero.title2': 'ให้เป็น',
+            'hero.title3': 'ผู้ช่วยตอบคำถามและลงคิวอัตโนมัติ',
+            'hero.desc': 'ไม่ต้องกังวลเรื่องตอบแชทลูกค้าช้านอกเวลาทำการ ให้ AI ช่วยตอบข้อมูลบริการ ราคา โปรโมชัน และบันทึกนัดหมายลงตารางให้แอดมินทันทีตลอด 24 ชั่วโมง',
+            'hero.cta1': 'ทดลองกดเล่นระบบจริง', 'hero.cta2': 'ปรึกษาฟรี',
+            'hero.trust1': 'ไม่ต้องใช้บัตรเครดิต', 'hero.trust2': 'ตั้งค่าให้ฟรี', 'hero.trust3': 'ใช้ได้ใน 24 ชม.',
+            'hero.phone.name': 'คลินิกทันตกรรม',
+            'hero.phone.msg1': 'สวัสดีค่ะ 😊 สอบถามหรือนัดหมายได้เลยนะคะ',
+            'hero.phone.msg2': 'ขอนัดขูดหินปูนวันเสาร์ บ่าย 2',
+            'hero.phone.msg3': '✅ บันทึกนัดเรียบร้อยค่ะ',
+            'hero.stat.label': 'ตอบกลับเร็ว', 'hero.stat.value': '2 วินาที',
+            'trust.badge1': 'ใช้ LINE OA เดิมได้ทันที', 'trust.sub1': 'ไม่ต้องเปลี่ยนบัญชี',
+            'trust.badge2': 'ตอบกลับใน 2 วินาที', 'trust.sub2': 'ทำงาน 24 ชม.',
+            'trust.badge3': 'ลงตารางอัตโนมัติ', 'trust.sub3': 'Google Sheets',
+            'trust.badge4': 'แอดมินแทรกแชทได้', 'trust.sub4': 'สลับโหมดคนตอบ',
+            'stats.clinics': 'คลินิกที่ไว้วางใจ', 'stats.chats': 'แชท/เดือน',
+            'stats.satisfaction': 'ความพึงพอใจ', 'stats.hours': 'ให้บริการ',
+            'demo.label': 'Interactive Preview', 'demo.title': 'จำลองการทำงานจริงใน 1 คลิก',
+            'demo.desc': 'ลองกดปุ่มคำถามด้านล่าง เพื่อดูวิธีที่ AI ตอบแชทคนไข้และบันทึกข้อมูลนัดหมายลงตารางอัตโนมัติ',
+            'demo.hint': 'คลิกเพื่อทดสอบ:',
+            'demo.q1': '"ขูดหินปูนราคาเท่าไหร่ ใช้สิทธิประกันสังคมได้ไหม?"',
+            'demo.q2': '"ขอนัดขูดหินปูนวันเสาร์ บ่าย 2 ชื่อคุณต้น 081-234-5678"',
+            'demo.q3': '"สนใจปรึกษาจัดฟันใส เริ่มต้นยังไงครับ?"',
+            'demo.chatWelcome': 'สวัสดีค่ะ คลินิกทันตกรรมตัวอย่างยินดีต้อนรับค่ะ 😊 สอบถามข้อมูลบริการ ราคา หรือแจ้งวันเวลาที่ต้องการนัดหมายได้เลยนะคะ',
+            'demo.clinicName': 'คลินิกทันตกรรมตัวอย่าง', 'demo.aiActive': 'AI Active',
+            'demo.aiReply': 'ตอบกลับอัตโนมัติภายใน 2 วินาที',
+            'demo.sheetTitle': 'ตารางนัดหมายคนไข้', 'demo.sheetSub': 'อัปเดตอัตโนมัติทันที',
+            'demo.connected': 'เชื่อมต่อแล้ว',
+            'demo.thName': 'ชื่อลูกค้า', 'demo.thPhone': 'เบอร์โทร', 'demo.thService': 'บริการ',
+            'demo.thTime': 'วัน-เวลา', 'demo.thStatus': 'สถานะ',
+            'demo.row1.name': 'คุณนภา', 'demo.row1.service': 'ฟอกสีฟัน', 'demo.row1.time': 'ศุกร์ 10:30 น.',
+            'demo.row2.name': 'คุณกิตติ', 'demo.row2.service': 'ปรึกษารากฟัน', 'demo.row2.time': 'ศุกร์ 14:00 น.',
+            'demo.statusBooked': 'ลงคิวแล้ว',
+            'demo.hintText': 'ลองกดปุ่ม "ขอนัดขูดหินปูน..." ด้านซ้าย เพื่อดูชื่อคุณต้นเด้งเข้าตารางทันที',
+            'features.label': 'Why Next Brain', 'features.title': 'ออกแบบมาเพื่อลดภาระงานหน้าเคาน์เตอร์',
+            'features.desc': 'แก้ปัญหาแอดมินตอบแชทไม่ทันช่วงมีคนไข้หน้าร้าน',
+            'features.card1.title': 'ตอบคำถามแม่นยำ',
+            'features.card1.desc': 'ป้อนข้อมูลบริการ ราคา โปรโมชัน สิทธิประกันสังคม เวลาทำการ ให้ AI โดยเฉพาะ ตอบสุภาพเป็นธรรมชาติ ไม่ตอบมั่ว',
+            'features.card2.title': 'ลงตารางอัตโนมัติ',
+            'features.card2.desc': 'เมื่อลูกค้าแจ้งชื่อ เบอร์ และวันเวลา AI จะดึงข้อมูลไปเรียงลง Google Sheets ของคลินิกทันที พร้อมแจ้งเตือน',
+            'features.card3.title': 'แอดมินดูแลต่อได้ทุกจังหวะ',
+            'features.card3.desc': 'เคสเร่งด่วนหรือคำถามซับซ้อน แอดมินพิมพ์แทรกใน LINE OA ได้ทันที ระบบหยุดพักให้คนคุยต่ออย่างลื่นไหล',
+            'testi.label': 'Customer Stories', 'testi.title': 'เสียงจากคลินิกที่ใช้งานจริง',
+            'testi.desc': 'กว่า 200 คลินิกทั่วประเทศไว้วางใจให้ Next Brain ดูแลแชทลูกค้า',
+            'testi.1.text': '"ตั้งแต่วันแรกที่ใช้ ตอบแชทได้ 24 ชม. คนไข้ไม่หลุดอีกเลย แอดมินมีเวลาโฟกัสหน้าร้านมากขึ้นเยอะ"',
+            'testi.1.name': 'ทพญ. สมหญิง',
+            'testi.2.text': '"ระบบบันทึกคิวลง Google Sheets เป๊ะมาก ลดงานพิมพ์ซ้ำไปได้เยอะ ทีมแอดมินชอบมากค่ะ"',
+            'testi.2.name': 'คุณปิยะ',
+            'testi.3.text': '"ลูกค้าทักมาตอนดึกก็ตอบได้ ไม่พลาดนัดอีกเลย คุ้มค่ามากครับ"',
+            'testi.3.name': 'คุณธนากร',
+            'how.title': 'เริ่มต้นใน 3 ขั้นตอน', 'how.desc': 'ทีมงานดูแลการตั้งค่าให้ทั้งหมด ไม่ต้องเขียนโค้ด',
+            'how.step1.title': 'ส่งข้อมูลบริการ', 'how.step1.desc': 'ส่งรายละเอียดรายการรักษา ราคา โปรโมชัน และตารางเวลาเปิด-ปิด',
+            'how.step2.title': 'เชื่อมต่อ LINE OA', 'how.step2.desc': 'ทีมงานตั้งค่าและเชื่อมต่อเข้ากับบัญชี LINE OA เดิมภายใน 24 ชั่วโมง',
+            'how.step3.title': 'ทดสอบและใช้งานจริง', 'how.step3.desc': 'ร่วมกันทดสอบจนพอใจ แล้วเปิดให้ AI ดูแลลูกค้าตลอด 24 ชั่วโมง',
+            'faq.title': 'คำถามที่พบบ่อย',
+            'faq.q1': 'ต้องสร้างบัญชี LINE OA ใหม่หรือไม่?',
+            'faq.a1': 'ไม่ต้องครับ สามารถเชื่อมต่อเข้ากับบัญชี LINE Official Account เดิมที่คลินิกใช้งานอยู่ได้เลย ฐานลูกค้าเดิมยังอยู่ครบ',
+            'faq.q2': 'ถ้าเปลี่ยนโปรโมชันหรือปรับราคา แก้ไขยากไหม?',
+            'faq.a2': 'แก้ไขได้ทันทีครับ เพียงแจ้งข้อมูลโปรโมชันใหม่ หรืออัปเดตในไฟล์ข้อมูล ระบบ AI จะเรียนรู้และใช้ตอบลูกค้าทันที',
+            'faq.q3': 'ข้อมูลคนไข้และข้อมูลคลินิกปลอดภัยหรือไม่?',
+            'faq.a3': 'ข้อมูลถูกบันทึกตรงเข้าสู่ Google Sheets ของคลินิกคุณโดยตรง ระบบแยกฐานข้อมูลแต่ละคลินิกออกจากกันอย่างชัดเจน',
+            'cta.title': 'พร้อมยกระดับการบริการหรือยัง?',
+            'cta.desc': 'นัดหมายให้ทีมงานสาธิตระบบจริง หรือขอรับบัญชีทดลองเล่นฟรี ไม่มีค่าใช้จ่ายในการปรึกษา',
+            'cta.line': 'แชทผ่าน LINE', 'cta.foot': 'ให้บริการ AI Automation สำหรับคลินิกและธุรกิจ SME ทั่วประเทศ',
+            'footer.services': 'บริการ', 'footer.company': 'บริษัท', 'footer.contact': 'ติดต่อ',
+            'footer.serv1': 'AI Chatbot LINE OA', 'footer.serv2': 'ระบบนัดหมายอัตโนมัติ',
+            'footer.serv3': 'เชื่อมต่อ Google Sheets', 'footer.serv4': 'ตั้งค่าคิวอัจฉริยะ',
+            'footer.about': 'เกี่ยวกับเรา', 'footer.portfolio': 'ผลงาน', 'footer.blog': 'บล็อก', 'footer.careers': 'ร่วมงานกับเรา',
+            'footer.privacy': 'Privacy Policy', 'footer.terms': 'Terms', 'footer.pdpa': 'PDPA',
+            'wt.welcome.title': 'ยินดีต้อนรับสู่ Next Brain! 👋',
+            'wt.welcome.desc': 'ผมจะพาทัวร์ระบบภายใน 30 วินาที เพื่อให้คุณเห็นว่า Next Brain ช่วยคลินิกคุณได้อย่างไร',
+            'wt.hero.title': 'AI ผู้ช่วยอัจฉริยะ',
+            'wt.hero.desc': 'เปลี่ยนแชท LINE OA ธรรมดาให้เป็นผู้ช่วยที่ตอบคำถามและลงคิวให้อัตโนมัติ 24 ชั่วโมง',
+            'wt.demo.title': 'ทดลองเล่นได้จริง! 🎮',
+            'wt.demo.desc': 'กดปุ่มคำถามทางซ้ายเพื่อดู AI ตอบ และเห็นข้อมูลเด้งเข้าตาราง Google Sheets แบบเรียลไทม์',
+            'wt.features.title': 'ฟีเจอร์ครบครัน',
+            'wt.features.desc': 'ตอบคำถามแม่นยำ ลงคิวอัตโนมัติ และแอดมินยังแทรกแชทได้ทุกจังหวะ',
+            'wt.testi.title': 'ลูกค้าพูดแทนเรา ⭐',
+            'wt.testi.desc': 'กว่า 200 คลินิกทั่วประเทศไว้วางใจ — อ่านรีวิวจริงจากลูกค้าของเรา',
+            'wt.cta.title': 'พร้อมเริ่มแล้วหรือยัง? 🚀',
+            'wt.cta.desc': 'นัดสาธิตฟรี ไม่มีค่าใช้จ่าย ทีมงานพร้อมดูแลคุณภายใน 24 ชั่วโมง',
+            'wt.btn.prev': 'ก่อนหน้า', 'wt.btn.next': 'ถัดไป', 'wt.btn.done': 'เสร็จสิ้น',
+            'reply.price.user': 'ขูดหินปูนราคาเท่าไหร่ ใช้สิทธิประกันสังคมได้ไหม?',
+            'reply.price.bot': 'ขูดหินปูนเริ่มต้นที่ 900 - 1,200 บาทค่ะ สามารถใช้สิทธิประกันสังคมได้ 900 บาท/ปี โดยไม่ต้องสำรองจ่าย (ใช้แค่บัตรประชาชนใบเดียวค่ะ) สนใจให้แอดมินเช็กคิวว่างให้ไหมคะ? 😊',
+            'reply.booking.user': 'ขอนัดขูดหินปูนวันเสาร์ บ่าย 2 ชื่อคุณต้น 081-234-5678',
+            'reply.booking.bot': 'รับทราบค่ะคุณต้น 😊 บันทึกนัดหมายเรียบร้อยแล้วนะคะ\n• บริการ: ขูดหินปูน\n• วันเวลา: วันเสาร์ เวลา 14:00 น.\n• เบอร์ติดต่อ: 081-234-5678\nแล้วพบกันที่คลินิกนะคะ',
+            'reply.ortho.user': 'สนใจปรึกษาจัดฟันใส เริ่มต้นยังไงครับ?',
+            'reply.ortho.bot': 'จัดฟันใสเริ่มต้น 49,000 บาท (ผ่อนชำระรายเดือนได้ค่ะ) ขั้นตอนแรกสามารถเข้ามาปรึกษาทันตแพทย์และสแกนฟัน 3 มิติเพื่อประเมินแผนการรักษาก่อนได้ฟรี ไม่มีค่าใช้จ่ายค่ะ สะดวกเข้ามาวันไหนแจ้งได้เลยนะคะ ✨',
+            'demo.success': 'สำเร็จ! ข้อมูลของคุณต้นถูกดึงจากแชทมาลงตารางนัดหมายทันที'
+        },
+        en: {
+            'nav.features': 'Features', 'nav.demo': 'Live Demo', 'nav.testimonials': 'Customers',
+            'nav.how': 'How It Works', 'nav.faq': 'FAQ', 'nav.cta': 'Book Demo', 'nav.tour': 'Tour',
+            'hero.badge': 'AI Assistant Solution for Clinics & Service Businesses',
+            'hero.title1': 'Turn your LINE OA chat', 'hero.title2': 'into an',
+            'hero.title3': 'AI assistant that replies & books automatically',
+            'hero.desc': 'Stop worrying about late-night unanswered messages. Let AI handle FAQs, prices, promotions, and log appointments for your team 24/7.',
+            'hero.cta1': 'Try the Live Demo', 'hero.cta2': 'Free Consultation',
+            'hero.trust1': 'No credit card required', 'hero.trust2': 'Free setup', 'hero.trust3': 'Live in 24 hours',
+            'hero.phone.name': 'Dental Clinic',
+            'hero.phone.msg1': 'Hi! 😊 How can I help you today?',
+            'hero.phone.msg2': 'Book Saturday 2pm for scaling',
+            'hero.phone.msg3': '✅ Appointment confirmed',
+            'hero.stat.label': 'Response time', 'hero.stat.value': '2 sec',
+            'trust.badge1': 'Works with your LINE OA', 'trust.sub1': 'Keep your account',
+            'trust.badge2': 'Replies in 2 seconds', 'trust.sub2': '24/7 operation',
+            'trust.badge3': 'Auto booking', 'trust.sub3': 'Google Sheets sync',
+            'trust.badge4': 'Agent takeover anytime', 'trust.sub4': 'Seamless handover',
+            'stats.clinics': 'Trusted Clinics', 'stats.chats': 'Chats / Month',
+            'stats.satisfaction': 'Satisfaction', 'stats.hours': 'Availability',
+            'demo.label': 'Interactive Preview', 'demo.title': 'See it in action in 1 click',
+            'demo.desc': 'Click a sample question below to watch the AI reply and log the appointment automatically',
+            'demo.hint': 'Click to test:',
+            'demo.q1': '"How much is scaling? Can I use social security?"',
+            'demo.q2': '"I\'d like to book Saturday 2pm. Name: Ton, 081-234-5678"',
+            'demo.q3': '"Interested in clear aligners. How do I start?"',
+            'demo.chatWelcome': 'Hi! Welcome to Demo Dental Clinic 😊 Ask about services, pricing, or book an appointment anytime.',
+            'demo.clinicName': 'Demo Dental Clinic', 'demo.aiActive': 'AI Active',
+            'demo.aiReply': 'Auto-reply within 2 seconds',
+            'demo.sheetTitle': 'Appointments Sheet', 'demo.sheetSub': 'Auto-synced in real-time',
+            'demo.connected': 'Connected',
+            'demo.thName': 'Customer', 'demo.thPhone': 'Phone', 'demo.thService': 'Service',
+            'demo.thTime': 'Date & Time', 'demo.thStatus': 'Status',
+            'demo.row1.name': 'Napa', 'demo.row1.service': 'Whitening', 'demo.row1.time': 'Fri 10:30',
+            'demo.row2.name': 'Kitti', 'demo.row2.service': 'Root Canal', 'demo.row2.time': 'Fri 14:00',
+            'demo.statusBooked': 'Booked',
+            'demo.hintText': 'Click "Book Saturday..." on the left to see Ton\'s info pop into the table instantly',
+            'features.label': 'Why Next Brain', 'features.title': 'Built to reduce front-desk workload',
+            'features.desc': 'Solve the problem of agents unable to reply during busy hours',
+            'features.card1.title': 'Accurate Answers',
+            'features.card1.desc': 'Feed AI your specific service details, prices, promotions, and hours. Natural, polite, never made up.',
+            'features.card2.title': 'Auto Booking',
+            'features.card2.desc': 'When customers share name, phone, and time, AI logs everything to your Google Sheets instantly with alert.',
+            'features.card3.title': 'Agent Takeover',
+            'features.card3.desc': 'For urgent or complex cases, your team can jump in on LINE OA anytime. System pauses AI seamlessly.',
+            'testi.label': 'Customer Stories', 'testi.title': 'What our clinics say',
+            'testi.desc': '200+ clinics nationwide trust Next Brain with their chat',
+            'testi.1.text': '"From day one, 24/7 replies. No more missed patients. Our team finally has time to focus on the front desk."',
+            'testi.1.name': 'Dr. Som Ying',
+            'testi.2.text': '"The auto-logging to Google Sheets is spot-on. Saved us tons of duplicate typing. The team loves it."',
+            'testi.2.name': 'Piya',
+            'testi.3.text': '"Late-night inquiries get answered instantly. Not a single missed booking. Worth every baht."',
+            'testi.3.name': 'Thanakorn',
+            'how.title': 'Get started in 3 steps', 'how.desc': 'Our team handles all setup — no coding required',
+            'how.step1.title': 'Share your service info', 'how.step1.desc': 'Send us your treatments, prices, promotions, and operating hours',
+            'how.step2.title': 'Connect LINE OA', 'how.step2.desc': 'We set up and connect everything to your existing LINE OA within 24 hours',
+            'how.step3.title': 'Test and go live', 'how.step3.desc': 'Test together until satisfied, then let AI handle 24/7 customer care',
+            'faq.title': 'Frequently Asked Questions',
+            'faq.q1': 'Do I need a new LINE OA account?',
+            'faq.a1': 'No. We connect to your existing LINE Official Account — your customer base stays intact.',
+            'faq.q2': 'What if I need to update prices or promotions?',
+            'faq.a2': 'Easy. Just notify our team or update the data file. AI learns the new info immediately.',
+            'faq.q3': 'Is patient data secure?',
+            'faq.a3': 'All data is saved directly to your clinic\'s own Google Sheets. Each clinic\'s data is fully isolated.',
+            'cta.title': 'Ready to elevate your service?',
+            'cta.desc': 'Book a live demo or request a free trial account. Free consultation, no strings attached.',
+            'cta.line': 'Chat on LINE', 'cta.foot': 'AI Automation for clinics and SMEs nationwide',
+            'footer.services': 'Services', 'footer.company': 'Company', 'footer.contact': 'Contact',
+            'footer.serv1': 'AI Chatbot LINE OA', 'footer.serv2': 'Auto Appointment System',
+            'footer.serv3': 'Google Sheets Sync', 'footer.serv4': 'Smart Queue Setup',
+            'footer.about': 'About Us', 'footer.portfolio': 'Portfolio', 'footer.blog': 'Blog', 'footer.careers': 'Careers',
+            'footer.privacy': 'Privacy Policy', 'footer.terms': 'Terms', 'footer.pdpa': 'PDPA',
+            'wt.welcome.title': 'Welcome to Next Brain! 👋',
+            'wt.welcome.desc': 'Let me walk you through the platform in 30 seconds and show how Next Brain helps your clinic.',
+            'wt.hero.title': 'Your AI Assistant',
+            'wt.hero.desc': 'Turn your everyday LINE OA chat into an AI that answers questions and books appointments 24/7.',
+            'wt.demo.title': 'Try it for real! 🎮',
+            'wt.demo.desc': 'Click a sample question on the left to see the AI reply and watch data pop into Google Sheets in real-time.',
+            'wt.features.title': 'Complete Features',
+            'wt.features.desc': 'Accurate answers, auto booking, and seamless agent handover — everything you need.',
+            'wt.testi.title': 'Customers love us ⭐',
+            'wt.testi.desc': '200+ clinics nationwide trust us — read real reviews from our customers.',
+            'wt.cta.title': 'Ready to get started? 🚀',
+            'wt.cta.desc': 'Book a free demo. No cost. Our team is ready within 24 hours.',
+            'wt.btn.prev': 'Back', 'wt.btn.next': 'Next', 'wt.btn.done': 'Done',
+            'reply.price.user': 'How much is scaling? Can I use social security?',
+            'reply.price.bot': 'Scaling starts at 900–1,200 THB. Social Security covers up to 900 THB/year with no advance payment (just bring your ID card). Would you like me to check availability? 😊',
+            'reply.booking.user': 'Book Saturday 2pm for scaling. Name: Ton, 081-234-5678',
+            'reply.booking.bot': 'Got it, Ton! 😊 Your appointment is confirmed:\n• Service: Scaling\n• Time: Saturday, 14:00\n• Phone: 081-234-5678\nSee you at the clinic!',
+            'reply.ortho.user': 'Interested in clear aligners. How do I start?',
+            'reply.ortho.bot': 'Clear aligners start at 49,000 THB (monthly installments available). First step is a free consultation with our orthodontist + 3D scan. When would you like to come in? ✨',
+            'demo.success': 'Success! Ton\'s info was pulled from the chat and logged automatically'
+        }
+    };
 
-        function simulateChat(type) {
-            const chatBox = document.getElementById('chat-box');
-            let userMsg = '';
-            let botReply = '';
+    // ============================================================
+    // ===== i18n SYSTEM =====
+    // ============================================================
+    let currentLang = localStorage.getItem('lang') || 'th';
+    let currentReplies = {};
 
-            if (type === 'price') {
-                userMsg = 'ขูดหินปูนราคาเท่าไหร่ ใช้สิทธิประกันสังคมได้ไหม?';
-                botReply = 'ขูดหินปูนเริ่มต้นที่ 900 - 1,200 บาทค่ะ สามารถใช้สิทธิประกันสังคมได้ 900 บาท/ปี โดยไม่ต้องสำรองจ่าย (ใช้แค่บัตรประชาชนใบเดียวค่ะ) สนใจให้แอดมินเช็กคิวว่างให้ไหมคะ? 😊';
-            } else if (type === 'booking') {
-                userMsg = 'ขอนัดขูดหินปูนวันเสาร์ บ่าย 2 ชื่อคุณต้น 081-234-5678';
-                botReply = 'รับทราบค่ะคุณต้น 😊 บันทึกนัดหมายเรียบร้อยแล้วนะคะ\n• บริการ: ขูดหินปูน\n• วันเวลา: วันเสาร์ เวลา 14:00 น.\n• เบอร์ติดต่อ: 081-234-5678\nแล้วพบกันที่คลินิกนะคะ';
-            } else if (type === 'ortho') {
-                userMsg = 'สนใจปรึกษาจัดฟันใส เริ่มต้นยังไงครับ?';
-                botReply = 'จัดฟันใสเริ่มต้น 49,000 บาท (ผ่อนชำระรายเดือนได้ค่ะ) ขั้นตอนแรกสามารถเข้ามาปรึกษาทันตแพทย์และสแกนฟัน 3 มิติเพื่อประเมินแผนการรักษาก่อนได้ฟรี ไม่มีค่าใช้จ่ายค่ะ สะดวกเข้ามาวันไหนแจ้งได้เลยนะคะ ✨';
+    function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('lang', lang);
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.dataset.i18n;
+            const text = translations[lang][key];
+            if (text !== undefined) el.textContent = text;
+        });
+        document.documentElement.lang = lang;
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+        updateDemoReplies(lang);
+        if (typeof wtActive !== 'undefined' && wtActive) showStep(wtCurrentStep);
+    }
+
+    function updateDemoReplies(lang) {
+        currentReplies = {
+            price: { user: translations[lang]['reply.price.user'], bot: translations[lang]['reply.price.bot'] },
+            booking: { user: translations[lang]['reply.booking.user'], bot: translations[lang]['reply.booking.bot'] },
+            ortho: { user: translations[lang]['reply.ortho.user'], bot: translations[lang]['reply.ortho.bot'] }
+        };
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
+    });
+
+    // ============================================================
+    // ===== DARK MODE =====
+    // ============================================================
+    const darkToggle = document.getElementById('dark-toggle');
+    const htmlEl = document.documentElement;
+    if (localStorage.getItem('theme') === 'dark' || 
+        (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        htmlEl.classList.add('dark');
+    }
+    darkToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // ============================================================
+    // ===== MOBILE MENU =====
+    // ============================================================
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden');
+        menuBtn.setAttribute('aria-expanded', String(!isOpen));
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => {
+        a.addEventListener('click', () => {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // ============================================================
+    // ===== SCROLL REVEAL =====
+    // ============================================================
+    const revealEls = document.querySelectorAll('.reveal');
+    const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                e.target.classList.add('active');
+                revealObserver.unobserve(e.target);
             }
+        });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObserver.observe(el));
 
-            // Append User Message
-            const userDiv = document.createElement('div');
-            userDiv.className = 'chat-bubble-in bg-brand-600 text-white text-xs sm:text-sm p-3.5 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] self-end leading-relaxed';
-            userDiv.textContent = userMsg;
-            chatBox.appendChild(userDiv);
+    // ============================================================
+    // ===== NUMBER COUNTER =====
+    // ============================================================
+    const counters = document.querySelectorAll('[data-count]');
+    const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+            if (e.isIntersecting) {
+                const el = e.target;
+                const target = parseInt(el.dataset.count);
+                const suffix = el.dataset.suffix || '';
+                const duration = 1800;
+                const start = performance.now();
+                const animate = (now) => {
+                    const progress = Math.min((now - start) / duration, 1);
+                    const eased = 1 - Math.pow(1 - progress, 3);
+                    const current = Math.floor(eased * target);
+                    el.textContent = current.toLocaleString('th-TH') + suffix;
+                    if (progress < 1) requestAnimationFrame(animate);
+                };
+                requestAnimationFrame(animate);
+                counterObserver.unobserve(el);
+            }
+        });
+    }, { threshold: 0.5 });
+    counters.forEach(el => counterObserver.observe(el));
+
+    // ============================================================
+    // ===== CURSOR GLOW =====
+    // ============================================================
+    const cursorGlow = document.getElementById('cursor-glow');
+    if (window.matchMedia('(pointer: fine)').matches && cursorGlow) {
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+            cursorGlow.classList.add('active');
+        });
+        document.addEventListener('mouseleave', () => {
+            cursorGlow.classList.remove('active');
+        });
+    }
+
+    // ============================================================
+    // ===== CHAT SIMULATOR =====
+    // ============================================================
+    let bookingAdded = false;
+    window.simulateChat = function(type) {
+        const chatBox = document.getElementById('chat-box');
+        const data = currentReplies[type];
+        if (!data) return;
+
+        const userDiv = document.createElement('div');
+        userDiv.className = 'chat-bubble-in bg-brand-600 text-white text-xs sm:text-sm p-3.5 rounded-2xl rounded-tr-none shadow-sm max-w-[85%] self-end leading-relaxed';
+        userDiv.textContent = data.user;
+        chatBox.appendChild(userDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+
+        setTimeout(() => {
+            const botDiv = document.createElement('div');
+            botDiv.className = 'chat-bubble-in bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs sm:text-sm p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] self-start leading-relaxed whitespace-pre-line';
+            botDiv.textContent = data.bot;
+            chatBox.appendChild(botDiv);
             chatBox.scrollTop = chatBox.scrollHeight;
 
-            // Append Bot Reply after short delay
+            if (type === 'booking' && !bookingAdded) {
+                bookingAdded = true;
+                const tbody = document.getElementById('sheet-body');
+                const newRow = document.createElement('tr');
+                newRow.className = 'chat-bubble-in bg-emerald-50/80 dark:bg-emerald-900/20';
+                const lang = currentLang;
+                newRow.innerHTML = `
+                    <td class="py-3.5 pr-4 font-semibold text-emerald-900 dark:text-emerald-300">${lang === 'th' ? 'คุณต้น (ใหม่)' : 'Ton (new)'}</td>
+                    <td class="py-3.5 pr-4 text-emerald-800 dark:text-emerald-400">081-234-5678</td>
+                    <td class="py-3.5 pr-4 text-emerald-800 dark:text-emerald-400">${lang === 'th' ? 'ขูดหินปูน' : 'Scaling'}</td>
+                    <td class="py-3.5 pr-4 font-medium text-emerald-900 dark:text-emerald-300">${lang === 'th' ? 'เสาร์ 14:00 น.' : 'Sat 14:00'}</td>
+                    <td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-medium">${lang === 'th' ? 'บันทึกอัตโนมัติ' : 'Auto-logged'}</span></td>
+                `;
+                tbody.insertBefore(newRow, tbody.firstChild);
+                const hint = document.getElementById('sheet-hint');
+                hint.className = 'mt-6 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-900/30 border border-emerald-200 dark:border-emerald-800 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-2.5';
+                hint.innerHTML = '<svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span><strong>' + (lang === 'th' ? 'สำเร็จ!' : 'Success!') + '</strong> ' + translations[lang]['demo.success'].split('! ').pop() + '</span>';
+            }
+        }, 450);
+    };
+
+    // ============================================================
+    // ===== WALKTHROUGH SYSTEM =====
+    // ============================================================
+    const wtSteps = [
+        { target: null, titleKey: 'wt.welcome.title', descKey: 'wt.welcome.desc', position: 'center' },
+        { target: 'section:first-of-type', titleKey: 'wt.hero.title', descKey: 'wt.hero.desc', position: 'bottom' },
+        { target: '#live-demo', titleKey: 'wt.demo.title', descKey: 'wt.demo.desc', position: 'bottom' },
+        { target: '#features', titleKey: 'wt.features.title', descKey: 'wt.features.desc', position: 'bottom' },
+        { target: '#testimonials', titleKey: 'wt.testi.title', descKey: 'wt.testi.desc', position: 'bottom' },
+        { target: '#contact', titleKey: 'wt.cta.title', descKey: 'wt.cta.desc', position: 'top' }
+    ];
+
+    let wtCurrentStep = 0;
+    let wtActive = false;
+
+    const wtOverlay = document.getElementById('walkthrough-overlay');
+    const wtSpotlight = document.getElementById('walkthrough-spotlight');
+    const wtTooltip = document.getElementById('walkthrough-tooltip');
+    const wtTitle = document.getElementById('wt-title');
+    const wtDesc = document.getElementById('wt-desc');
+    const wtBadge = document.getElementById('wt-step-badge');
+    const wtCounter = document.getElementById('wt-counter');
+    const wtProgressBar = document.getElementById('wt-progress-bar');
+    const wtPrev = document.getElementById('wt-prev');
+    const wtNext = document.getElementById('wt-next');
+    const wtClose = document.getElementById('wt-close');
+    const wtBtn = document.getElementById('walkthrough-btn');
+
+    function startWalkthrough() {
+        wtActive = true;
+        wtCurrentStep = 0;
+        wtOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        showStep(0);
+    }
+
+    function endWalkthrough() {
+        wtActive = false;
+        wtOverlay.classList.remove('active');
+        wtSpotlight.style.display = 'none';
+        wtTooltip.style.display = 'none';
+        document.body.style.overflow = '';
+    }
+
+    function showStep(index) {
+        const step = wtSteps[index];
+        const lang = currentLang;
+        wtTitle.textContent = translations[lang][step.titleKey];
+        wtDesc.textContent = translations[lang][step.descKey];
+        wtBadge.textContent = index + 1;
+        wtCounter.textContent = (index + 1) + ' / ' + wtSteps.length;
+        wtProgressBar.style.width = (((index + 1) / wtSteps.length) * 100) + '%';
+        wtPrev.style.visibility = index === 0 ? 'hidden' : 'visible';
+        wtNext.textContent = index === wtSteps.length - 1 ? translations[lang]['wt.btn.done'] : translations[lang]['wt.btn.next'];
+
+        if (!step.target) {
+            wtSpotlight.style.display = 'none';
+            wtTooltip.style.display = 'block';
+            wtTooltip.style.left = '50%';
+            wtTooltip.style.top = '50%';
+            wtTooltip.style.transform = 'translate(-50%, -50%)';
+        } else {
+            const targetEl = document.querySelector(step.target);
+            if (!targetEl) return;
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
             setTimeout(() => {
-                const botDiv = document.createElement('div');
-                botDiv.className = 'chat-bubble-in bg-white text-slate-700 text-xs sm:text-sm p-3.5 rounded-2xl rounded-tl-none shadow-sm max-w-[85%] self-start leading-relaxed whitespace-pre-line';
-                botDiv.textContent = botReply;
-                chatBox.appendChild(botDiv);
-                chatBox.scrollTop = chatBox.scrollHeight;
-
-                // Update Google Sheets Table if booking
-                if (type === 'booking' && !bookingAdded) {
-                    bookingAdded = true;
-                    const tbody = document.getElementById('sheet-body');
-                    const newRow = document.createElement('tr');
-                    newRow.className = 'chat-bubble-in bg-emerald-50/80';
-                    newRow.innerHTML = `
-                        <td class="py-3.5 pr-4 font-semibold text-emerald-900">คุณต้น (ใหม่)</td>
-                        <td class="py-3.5 pr-4 text-emerald-800">081-234-5678</td>
-                        <td class="py-3.5 pr-4 text-emerald-800">ขูดหินปูน</td>
-                        <td class="py-3.5 pr-4 font-medium text-emerald-900">เสาร์ 14:00 น.</td>
-                        <td class="py-3.5"><span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-xs font-medium">บันทึกอัตโนมัติ</span></td>
-                    `;
-                    tbody.insertBefore(newRow, tbody.firstChild);
-
-                    const hint = document.getElementById('sheet-hint');
-                    hint.className = 'mt-6 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-800 flex items-center gap-2.5';
-                    hint.innerHTML = '<span>✅</span><span><strong>สำเร็จ!</strong> ข้อมูลของคุณต้นถูกดึงจากแชทมาลงตารางนัดหมายให้อัตโนมัติทันที</span>';
+                const rect = targetEl.getBoundingClientRect();
+                const padding = 12;
+                wtSpotlight.style.display = 'block';
+                wtSpotlight.style.left = (rect.left - padding) + 'px';
+                wtSpotlight.style.top = (rect.top - padding) + 'px';
+                wtSpotlight.style.width = (rect.width + padding * 2) + 'px';
+                wtSpotlight.style.height = (rect.height + padding * 2) + 'px';
+                wtTooltip.style.display = 'block';
+                wtTooltip.style.transform = 'none';
+                if (step.position === 'bottom') {
+                    const topPos = rect.bottom + 20;
+                    const leftPos = Math.max(20, Math.min(window.innerWidth - 380, rect.left + rect.width / 2 - 180));
+                    wtTooltip.style.left = leftPos + 'px';
+                    wtTooltip.style.top = Math.min(topPos, window.innerHeight - 300) + 'px';
+                } else if (step.position === 'top') {
+                    const topPos = rect.top - 20 - 200;
+                    const leftPos = Math.max(20, Math.min(window.innerWidth - 380, rect.left + rect.width / 2 - 180));
+                    wtTooltip.style.left = leftPos + 'px';
+                    wtTooltip.style.top = Math.max(20, topPos) + 'px';
                 }
-            }, 450);
+            }, 400);
         }
+    }
+
+    function nextStep() {
+        if (wtCurrentStep < wtSteps.length - 1) { wtCurrentStep++; showStep(wtCurrentStep); }
+        else { endWalkthrough(); }
+    }
+    function prevStep() {
+        if (wtCurrentStep > 0) { wtCurrentStep--; showStep(wtCurrentStep); }
+    }
+
+    wtBtn?.addEventListener('click', startWalkthrough);
+    wtNext?.addEventListener('click', nextStep);
+    wtPrev?.addEventListener('click', prevStep);
+    wtClose?.addEventListener('click', endWalkthrough);
+    wtOverlay?.addEventListener('click', endWalkthrough);
+
+    document.addEventListener('keydown', (e) => {
+        if (!wtActive) return;
+        if (e.key === 'Escape') endWalkthrough();
+        if (e.key === 'ArrowRight') nextStep();
+        if (e.key === 'ArrowLeft') prevStep();
+    });
+
+    // ===== INIT =====
+    applyLanguage(currentLang);
+    updateDemoReplies(currentLang);
     </script>
 </body>
 </html>
