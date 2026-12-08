@@ -20,7 +20,7 @@
 
 ## ติดต่อ
 
-LINE: [@nextbrainth](https://line.me/R/ti/p/@nextbrainth) · อีเมล: contact@nextbrainth.com
+LINE: [@nextbrainth](https://line.me/R/ti/p/@nextbrainth) · อีเมล: contact@nextbrainth.com · TikTok: [@nextbrainth](https://www.tiktok.com/@nextbrainth)
 
 ## บันทึกงานธุรกิจ
 
