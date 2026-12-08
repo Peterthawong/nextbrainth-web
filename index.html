@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0284c7">
     
-    <title>Next Brain — ผู้ช่วย AI บน LINE ตอบแชทและรับจองคิว สำหรับธุรกิจที่ต้องนัดหมาย</title>
-    <meta name="description" content="ผู้ช่วย AI บน LINE OA สำหรับคลินิก ร้านเสริมสวย สปา และธุรกิจที่ต้องนัดหมาย ตอบแชทจากข้อมูลจริงของร้าน รับจองคิวโดยไม่ชนกัน และบันทึกลง Google Sheets ของร้าน ลอง Demo ได้ก่อนตัดสินใจ">
+    <title>Next Brain — ระบบจองคิวบน LINE ไม่ชน ลงชีตของร้าน สำหรับธุรกิจที่ต้องนัดหมาย</title>
+    <meta name="description" content="ให้ลูกค้าจองคิวผ่าน LINE OA ของร้านได้เอง ระบบเช็กคิวว่างก่อนยืนยันและบันทึกลง Google Sheets ของร้าน พร้อมตอบราคาและบริการจากข้อมูลจริง สำหรับร้านเล็บ ร้านตัดผม สปา และธุรกิจที่ต้องนัดหมาย ลอง Demo ได้ก่อนตัดสินใจ">
     <meta name="keywords" content="AI ตอบแชท, LINE OA, ระบบจองคิว LINE, แชทบอทคลินิก, แชทบอทร้านเสริมสวย, ระบบนัดหมายอัตโนมัติ, Next Brain">
     <link rel="canonical" href="https://nextbrainth.com/">
     
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Next Brain — ผู้ช่วย AI บน LINE สำหรับธุรกิจที่ต้องนัดหมาย">
-    <meta property="og:description" content="ตอบแชทจากข้อมูลจริงของร้าน รับจองคิวโดยไม่ชนกัน ส่งต่อแอดมินเมื่อตอบไม่ได้ ลอง Demo ได้ก่อนจ้าง">
+    <meta property="og:description" content="ลูกค้าจองคิวใน LINE ได้เอง ไม่ชน ลงชีตของร้าน ตอบราคาจากข้อมูลจริง ส่งต่อแอดมินเมื่อตอบไม่ได้ ลอง Demo ได้ก่อนจ้าง">
     <meta property="og:url" content="https://nextbrainth.com/">
     <meta property="og:image" content="https://nextbrainth.com/og-image.png">
     <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:image" content="https://nextbrainth.com/og-image.png">
     <meta name="twitter:title" content="Next Brain — AI assistant on LINE for appointment-based businesses">
-    <meta name="twitter:description" content="ตอบแชทและรับจองคิวบน LINE จากข้อมูลจริงของร้าน">
+    <meta name="twitter:description" content="รับจองคิวบน LINE ไม่ชน ลงชีตของร้าน และตอบราคาจากข้อมูลจริง">
     
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="logo.svg">
@@ -85,7 +85,7 @@
       "@type": "SoftwareApplication",
       "name": "Next Brain",
       "applicationCategory": "BusinessApplication",
-      "description": "AI ผู้ช่วยตอบแชทและลงคิวอัตโนมัติสำหรับคลินิกและธุรกิจบริการ",
+      "description": "ระบบจองคิวและผู้ช่วยตอบแชทบน LINE สำหรับธุรกิจที่ต้องนัดหมาย",
       "operatingSystem": "Web"
     }
     </script>
@@ -269,7 +269,7 @@
                 <img src="logo.svg" alt="Next Brain Logo" class="w-10 h-10 group-hover:scale-105 transition-transform">
                 <div class="flex flex-col">
                     <span class="font-bold text-xl tracking-tight text-slate-900 dark:text-white leading-none">Next <span class="text-brand-600">Brain</span></span>
-                    <span class="text-[10px] font-medium text-slate-400 tracking-wider uppercase mt-0.5">AI Automation</span>
+                    <span class="text-[10px] font-medium text-slate-400 tracking-wider uppercase mt-0.5">Booking on LINE</span>
                 </div>
             </a>
             
@@ -351,12 +351,12 @@
                     </div>
                     
                     <h1 class="text-3xl sm:text-5xl lg:text-[54px] font-bold text-slate-900 dark:text-white tracking-tight leading-[1.15] mb-6">
-                        <span data-i18n="hero.title1">เปลี่ยนแชท LINE OA</span><br class="hidden sm:inline">
-                        <span data-i18n="hero.title2">ให้เป็น</span><br class="lg:hidden">
-                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-600 dark:from-brand-400 dark:to-teal-400" data-i18n="hero.title3">ผู้ช่วยตอบคำถามและลงคิวอัตโนมัติ</span>
+                        <span data-i18n="hero.title1">ให้ลูกค้าจองคิว</span><br class="hidden sm:inline">
+                        <span data-i18n="hero.title2">ใน LINE ได้เอง</span><br class="lg:hidden">
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-600 to-teal-600 dark:from-brand-400 dark:to-teal-400" data-i18n="hero.title3">ไม่ชน ลงชีตของร้านทันที</span>
                     </h1>
                     
-                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-9 font-light" data-i18n="hero.desc">ลูกค้าทักตอนดึก ตอนวันหยุด หรือตอนแอดมินยุ่ง ให้ AI ตอบข้อมูลบริการ ราคา และโปรโมชันจากข้อมูลจริงของร้าน รับจองคิวโดยไม่ชนกัน แล้วบันทึกลงตารางของร้านทันที</p>
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-9 font-light" data-i18n="hero.desc">ลูกค้าเลือกบริการและเวลาในแชต ระบบเช็กคิวว่างตามเวลาของแต่ละบริการก่อนยืนยัน แล้วบันทึกลง Google Sheets ของร้าน ส่วนคำถามเรื่องราคาและบริการ บอทตอบจากข้อมูลจริงของร้าน ถ้าไม่รู้จะส่งต่อให้แอดมิน</p>
 
                     <div class="flex flex-col sm:flex-row items-center lg:items-start justify-center lg:justify-start gap-3.5 mb-8">
                         <a href="#live-demo" class="btn-shimmer w-full sm:w-auto px-7 py-3.5 rounded-xl text-white font-medium text-base transition shadow-md shadow-brand-600/30 flex items-center justify-center gap-2 relative z-10">
@@ -371,7 +371,7 @@
                     <div class="flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-2 text-xs text-slate-500 dark:text-slate-400">
                         <div class="flex items-center gap-1.5">
                             <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
-                            <span data-i18n="hero.trust1">ลอง Demo ฟรีก่อนจ้าง</span>
+                            <span data-i18n="hero.trust1">ลองด้วยข้อมูลร้านคุณก่อนจ้าง</span>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <svg class="w-4 h-4 text-emerald-500" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
@@ -397,8 +397,8 @@
                                 </div>
                                 <div class="p-2.5 space-y-2 bg-emerald-50/50 dark:bg-slate-700/30">
                                     <div class="bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] p-2 rounded-xl rounded-tl-none max-w-[85%] shadow-sm" data-i18n="hero.phone.msg1">สวัสดีค่ะ 😊 สอบถามหรือนัดหมายได้เลยนะคะ</div>
-                                    <div class="bg-emerald-600 text-white text-[10px] p-2 rounded-xl rounded-tr-none max-w-[85%] ml-auto" data-i18n="hero.phone.msg2">ขอนัดขูดหินปูนวันเสาร์ บ่าย 2</div>
-                                    <div class="bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] p-2 rounded-xl rounded-tl-none max-w-[85%] shadow-sm" data-i18n="hero.phone.msg3">✅ บันทึกนัดเรียบร้อยค่ะ</div>
+                                    <div class="bg-emerald-600 text-white text-[10px] p-2 rounded-xl rounded-tr-none max-w-[85%] ml-auto" data-i18n="hero.phone.msg2">ขอจองทำเล็บเจลวันเสาร์ บ่าย 2</div>
+                                    <div class="bg-white dark:bg-slate-700 text-slate-700 dark:text-slate-200 text-[10px] p-2 rounded-xl rounded-tl-none max-w-[85%] shadow-sm" data-i18n="hero.phone.msg3">✅ คิวเสาร์ 14:00 ว่าง จองให้แล้วค่ะ</div>
                                 </div>
                             </div>
                         </div>
@@ -421,8 +421,8 @@
                                     <svg class="w-4 h-4 text-brand-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/></svg>
                                 </div>
                                 <div>
-                                    <div class="text-[9px] text-slate-500 dark:text-slate-400" data-i18n="hero.stat.label">ตอบกลับ</div>
-                                    <div class="text-xs font-bold text-slate-900 dark:text-white" data-i18n="hero.stat.value">ไม่กี่วินาที</div>
+                                    <div class="text-[9px] text-slate-500 dark:text-slate-400" data-i18n="hero.stat.label">คิวใหม่</div>
+                                    <div class="text-xs font-bold text-slate-900 dark:text-white" data-i18n="hero.stat.value">ลงชีตทันที</div>
                                 </div>
                             </div>
                         </div>
@@ -561,7 +561,7 @@
         <div class="max-w-6xl mx-auto px-4 sm:px-6">
             <div class="text-center max-w-2xl mx-auto mb-16 reveal">
                 <span class="text-brand-600 dark:text-brand-400 font-semibold text-sm tracking-wide uppercase" data-i18n="features.label">Why Next Brain</span>
-                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-3" data-i18n="features.title">ออกแบบมาเพื่อลดงานตอบแชทและจัดคิว</h2>
+                <h2 class="text-2xl sm:text-4xl font-bold text-slate-900 dark:text-white mt-2 mb-3" data-i18n="features.title">ออกแบบมาเพื่อรับจองคิวและลดงานตอบแชท</h2>
                 <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base" data-i18n="features.desc">แก้ปัญหาแอดมินตอบแชทไม่ทันช่วงที่มีลูกค้าหน้าร้าน</p>
             </div>
 
@@ -860,16 +860,16 @@
             'nav.features': 'จุดเด่นระบบ', 'nav.demo': 'ทดลองเล่นระบบ', 'nav.testimonials': 'เหมาะกับใคร',
             'nav.how': 'ขั้นตอนติดตั้ง', 'nav.faq': 'FAQ', 'nav.cta': 'นัดสาธิตฟรี', 'nav.tour': 'ทัวร์',
             'hero.badge': 'ผู้ช่วย AI บน LINE สำหรับธุรกิจที่ต้องนัดหมาย',
-            'hero.title1': 'เปลี่ยนแชท LINE OA', 'hero.title2': 'ให้เป็น',
-            'hero.title3': 'ผู้ช่วยตอบคำถามและลงคิวอัตโนมัติ',
-            'hero.desc': 'ลูกค้าทักตอนดึก ตอนวันหยุด หรือตอนแอดมินยุ่ง ให้ AI ตอบข้อมูลบริการ ราคา และโปรโมชันจากข้อมูลจริงของร้าน รับจองคิวโดยไม่ชนกัน แล้วบันทึกลงตารางของร้านทันที',
+            'hero.title1': 'ให้ลูกค้าจองคิว', 'hero.title2': 'ใน LINE ได้เอง',
+            'hero.title3': 'ไม่ชน ลงชีตของร้านทันที',
+            'hero.desc': 'ลูกค้าเลือกบริการและเวลาในแชต ระบบเช็กคิวว่างตามเวลาของแต่ละบริการก่อนยืนยัน แล้วบันทึกลง Google Sheets ของร้าน ส่วนคำถามเรื่องราคาและบริการ บอทตอบจากข้อมูลจริงของร้าน ถ้าไม่รู้จะส่งต่อให้แอดมิน',
             'hero.cta1': 'ทดลองกดเล่นระบบจริง', 'hero.cta2': 'ปรึกษาฟรี',
-            'hero.trust1': 'ลอง Demo ฟรีก่อนจ้าง', 'hero.trust2': 'ใช้ LINE OA เดิมได้', 'hero.trust3': 'ข้อมูลอยู่ในชีตของร้าน',
+            'hero.trust1': 'ลองด้วยข้อมูลร้านคุณก่อนจ้าง', 'hero.trust2': 'ใช้ LINE OA เดิมได้', 'hero.trust3': 'ข้อมูลอยู่ในชีตของร้าน',
             'hero.phone.name': 'ร้านตัวอย่าง',
             'hero.phone.msg1': 'สวัสดีค่ะ 😊 สอบถามหรือนัดหมายได้เลยนะคะ',
-            'hero.phone.msg2': 'ขอนัดขูดหินปูนวันเสาร์ บ่าย 2',
-            'hero.phone.msg3': '✅ บันทึกนัดเรียบร้อยค่ะ',
-            'hero.stat.label': 'ตอบกลับ', 'hero.stat.value': 'ไม่กี่วินาที',
+            'hero.phone.msg2': 'ขอจองทำเล็บเจลวันเสาร์ บ่าย 2',
+            'hero.phone.msg3': '✅ คิวเสาร์ 14:00 ว่าง จองให้แล้วค่ะ',
+            'hero.stat.label': 'คิวใหม่', 'hero.stat.value': 'ลงชีตทันที',
             'trust.badge1': 'ใช้ LINE OA เดิมได้ทันที', 'trust.sub1': 'ไม่ต้องเปลี่ยนบัญชี',
             'trust.badge2': 'ตอบภายในไม่กี่วินาที', 'trust.sub2': 'ทำงาน 24 ชม.',
             'trust.badge3': 'ลงตารางอัตโนมัติ', 'trust.sub3': 'Google Sheets',
@@ -893,7 +893,7 @@
             'demo.row2.name': 'คุณกิตติ', 'demo.row2.service': 'ปรึกษารากฟัน', 'demo.row2.time': 'ศุกร์ 14:00 น.',
             'demo.statusBooked': 'ลงคิวแล้ว',
             'demo.hintText': 'ลองกดปุ่ม "ขอนัดขูดหินปูน..." ด้านซ้าย เพื่อดูชื่อคุณต้นเด้งเข้าตารางทันที',
-            'features.label': 'Why Next Brain', 'features.title': 'ออกแบบมาเพื่อลดงานตอบแชทและจัดคิว',
+            'features.label': 'Why Next Brain', 'features.title': 'ออกแบบมาเพื่อรับจองคิวและลดงานตอบแชท',
             'features.desc': 'แก้ปัญหาแอดมินตอบแชทไม่ทันช่วงที่มีลูกค้าหน้าร้าน',
             'features.card1.title': 'ตอบคำถามแม่นยำ',
             'features.card1.desc': 'ตอบจากข้อมูลบริการ ราคา โปรโมชัน และเวลาทำการที่ร้านกำหนดเท่านั้น ถ้าไม่มีข้อมูล บอทจะไม่เดา แต่ส่งต่อให้แอดมิน',
@@ -930,8 +930,8 @@
             'footer.privacy': 'นโยบายความเป็นส่วนตัว', 'footer.terms': 'Terms', 'footer.pdpa': 'PDPA',
             'wt.welcome.title': 'ยินดีต้อนรับสู่ Next Brain! 👋',
             'wt.welcome.desc': 'ผมจะพาทัวร์ระบบภายใน 30 วินาที ให้เห็นว่า Next Brain ช่วยร้านของคุณได้อย่างไร',
-            'wt.hero.title': 'AI ผู้ช่วยอัจฉริยะ',
-            'wt.hero.desc': 'เปลี่ยนแชท LINE OA ธรรมดาให้เป็นผู้ช่วยที่ตอบคำถามและลงคิวให้อัตโนมัติ 24 ชั่วโมง',
+            'wt.hero.title': 'จองคิวบน LINE',
+            'wt.hero.desc': 'ลูกค้าจองคิวใน LINE OA ของร้านได้เอง ระบบเช็กคิวว่างก่อนยืนยันและลงชีตของร้าน พร้อมตอบคำถามจากข้อมูลจริง',
             'wt.demo.title': 'ทดลองเล่นได้จริง! 🎮',
             'wt.demo.desc': 'กดปุ่มคำถามทางซ้ายเพื่อดู AI ตอบ และเห็นข้อมูลเด้งเข้าตาราง Google Sheets แบบเรียลไทม์',
             'wt.features.title': 'ฟีเจอร์ครบครัน',
@@ -972,16 +972,16 @@
             'nav.features': 'Features', 'nav.demo': 'Live Demo', 'nav.testimonials': 'Who it\'s for',
             'nav.how': 'How It Works', 'nav.faq': 'FAQ', 'nav.cta': 'Book Demo', 'nav.tour': 'Tour',
             'hero.badge': 'AI assistant on LINE for appointment-based businesses',
-            'hero.title1': 'Turn your LINE OA chat', 'hero.title2': 'into an',
-            'hero.title3': 'AI assistant that replies & books automatically',
-            'hero.desc': 'Customers message late at night, on holidays, or when your staff are busy. Let AI answer from your real shop info, take bookings without double-booking, and log them to your sheet instantly.',
+            'hero.title1': 'Let customers book', 'hero.title2': 'on LINE by themselves',
+            'hero.title3': 'no clashes, saved to your sheet',
+            'hero.desc': 'Customers pick a service and time in chat. The system checks free slots against each service\'s duration before confirming, then logs the booking to your Google Sheet. Price and service questions are answered from your real shop info, and anything it doesn\'t know goes to your staff.',
             'hero.cta1': 'Try the Live Demo', 'hero.cta2': 'Free Consultation',
-            'hero.trust1': 'Free demo before you buy', 'hero.trust2': 'Works with your LINE OA', 'hero.trust3': 'Data stays in your sheet',
+            'hero.trust1': 'Try it with your shop data first', 'hero.trust2': 'Works with your LINE OA', 'hero.trust3': 'Data stays in your sheet',
             'hero.phone.name': 'Sample shop',
             'hero.phone.msg1': 'Hi! 😊 How can I help you today?',
-            'hero.phone.msg2': 'Book Saturday 2pm for scaling',
-            'hero.phone.msg3': '✅ Appointment confirmed',
-            'hero.stat.label': 'Replies', 'hero.stat.value': 'in seconds',
+            'hero.phone.msg2': 'Book gel nails Saturday 2pm',
+            'hero.phone.msg3': '✅ Sat 14:00 is free — booked!',
+            'hero.stat.label': 'New booking', 'hero.stat.value': 'logged to sheet',
             'trust.badge1': 'Works with your LINE OA', 'trust.sub1': 'Keep your account',
             'trust.badge2': 'Replies in seconds', 'trust.sub2': '24/7 operation',
             'trust.badge3': 'Auto booking', 'trust.sub3': 'Google Sheets sync',
@@ -1005,7 +1005,7 @@
             'demo.row2.name': 'Kitti', 'demo.row2.service': 'Root Canal', 'demo.row2.time': 'Fri 14:00',
             'demo.statusBooked': 'Booked',
             'demo.hintText': 'Click "Book Saturday..." on the left to see Ton\'s info pop into the table instantly',
-            'features.label': 'Why Next Brain', 'features.title': 'Built to cut chat and scheduling work',
+            'features.label': 'Why Next Brain', 'features.title': 'Built to take bookings and cut chat work',
             'features.desc': 'For when your staff can\'t keep up with chats while serving customers',
             'features.card1.title': 'Accurate Answers',
             'features.card1.desc': 'Answers only from the services, prices, promotions and hours you provide. If the info isn\'t there, it doesn\'t guess — it hands over to your team.',
@@ -1042,8 +1042,8 @@
             'footer.privacy': 'Privacy Policy', 'footer.terms': 'Terms', 'footer.pdpa': 'PDPA',
             'wt.welcome.title': 'Welcome to Next Brain! 👋',
             'wt.welcome.desc': 'Let me walk you through it in 30 seconds and show how Next Brain helps your business.',
-            'wt.hero.title': 'Your AI Assistant',
-            'wt.hero.desc': 'Turn your everyday LINE OA chat into an AI that answers questions and books appointments 24/7.',
+            'wt.hero.title': 'Bookings on LINE',
+            'wt.hero.desc': 'Customers book through your LINE OA by themselves. Free slots are checked before confirming and saved to your sheet, with answers from your real shop info.',
             'wt.demo.title': 'Try it for real! 🎮',
             'wt.demo.desc': 'Click a sample question on the left to see the AI reply and watch data pop into Google Sheets in real-time.',
             'wt.features.title': 'Complete Features',
