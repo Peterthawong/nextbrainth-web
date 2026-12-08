@@ -21,3 +21,7 @@
 ## ติดต่อ
 
 LINE: [@nextbrainth](https://line.me/R/ti/p/@nextbrainth) · อีเมล: contact@nextbrainth.com
+
+## บันทึกงานธุรกิจ
+
+การตัดสินใจ งานค้าง และวิธีเริ่มแชตใหม่ อยู่ใน [`BUSINESS_LOG.md`](BUSINESS_LOG.md)
