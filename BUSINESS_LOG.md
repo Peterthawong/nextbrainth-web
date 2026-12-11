@@ -6,6 +6,7 @@
 > นี่คือแชตธุรกิจของ Next Brain อ่าน `BUSINESS_LOG.md` จาก repo `Peterthawong/nextbrainth-web` (Public) และ `STATUS.md` จาก repo `Peterthawong/demo-nail-salon-bot` (ขอสิทธิ์อ่านผ่าน add_repo) แล้วทำต่อจาก "ทำต่อทันที"
 
 ## เอกสารหลัก
+- `PROMPTS_IMAGE.md` — prompt ทำสื่อด้วย AI สร้างภาพ (Nano Banana) ให้ตรงแบรนด์ + เช็กลิสต์ก่อนโพสต์ (11 ธ.ค.)
 | เอกสาร | ที่อยู่ | ใช้ทำอะไร |
 | --- | --- | --- |
 | ตัวตนแบรนด์และแนวทางสื่อ | https://claude.ai/artifact/8GeoC1y6dQSLNRVyMyq9Wq (Claude Docs) | ใช้เป็นหลักเมื่อเขียนทุกช่องทาง: ตำแหน่ง ลูกค้าเป้าหมาย คู่แข่ง ข้อความหลัก น้ำเสียง เส้นทางสู่การขาย ข้อความพร้อมใช้ เช็กลิสต์ |
