@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0284c7">
+    <title>ระบบจองคิว LINE สำหรับร้านทำเล็บ — Next Brain</title>
+    <meta name="description" content="ให้ลูกค้าร้านทำเล็บจองคิวใน LINE OA ของร้านได้เอง ระบบรู้ว่าแต่ละบริการใช้เวลาเท่าไร เช็กคิวว่างก่อนยืนยัน และบันทึกลง Google Sheets ของร้าน ส่งเมนูร้านมาลองก่อน ไม่ต้องจ่ายก่อน">
+    <link rel="canonical" href="https://nextbrainth.com/nail-salon.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ระบบจองคิว LINE สำหรับร้านทำเล็บ — Next Brain">
+    <meta property="og:description" content="ลูกค้าจองคิวทำเล็บใน LINE ได้เอง ระบบเช็กคิวว่างก่อนยืนยัน ลงชีตของร้าน ลองด้วยเมนูร้านคุณก่อน">
+    <meta property="og:url" content="https://nextbrainth.com/nail-salon.html">
+    <meta property="og:image" content="https://nextbrainth.com/og-image.png">
+    <meta property="og:locale" content="th_TH">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Prompt', 'Inter', sans-serif; }
+        .prose-nb p, .prose-nb li { line-height: 1.85; color: #475569; }
+        .prose-nb h2 { margin-top: 3rem; margin-bottom: 1rem; font-weight: 700; font-size: 1.5rem; color: #0f172a; }
+        .prose-nb h3 { margin-top: 1.5rem; margin-bottom: .5rem; font-weight: 600; font-size: 1.1rem; color: #0f172a; }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "ระบบจองคิวบน LINE สำหรับร้านทำเล็บ",
+      "serviceType": "ระบบจองคิวผ่าน LINE Official Account",
+      "provider": { "@type": "Organization", "name": "Next Brain", "url": "https://nextbrainth.com/" },
+      "areaServed": "TH",
+      "url": "https://nextbrainth.com/nail-salon.html"
+    }
+    </script>
+</head>
+<body class="bg-white text-slate-800">
+    <header class="bg-white border-b border-slate-100 sticky top-0 z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2">
+                <img src="logo.svg" alt="" class="w-8 h-8" aria-hidden="true">
+                <span class="font-bold text-slate-900">Next Brain</span>
+                <span class="hidden sm:inline text-xs text-slate-500">จองคิวบน LINE</span>
+            </a>
+            <a href="https://line.me/R/ti/p/@369ttuik" target="_blank" rel="noopener" class="bg-[#06c755] hover:bg-[#05b34c] text-white font-semibold text-sm px-4 py-2.5 rounded-xl transition shadow-sm">ทักไลน์</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="bg-gradient-to-b from-sky-50 to-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+                <p class="text-sm font-semibold text-sky-700 mb-3">สำหรับร้านทำเล็บ · ต่อเล็บ · ทาสีเจล</p>
+                <h1 class="text-3xl sm:text-5xl font-bold text-slate-900 leading-tight">ระบบจองคิวบน LINE<br class="hidden sm:block"> สำหรับร้านทำเล็บ</h1>
+                <p class="mt-5 text-lg text-slate-600 max-w-2xl leading-relaxed">มือกำลังทำเล็บให้ลูกค้าอยู่ ลูกค้าอีกคนก็จองคิวใน LINE ของร้านได้เอง ระบบเช็กคิวว่างก่อนยืนยัน แล้วบันทึกลง Google Sheets ของร้านให้</p>
+                <div class="mt-8 flex flex-col sm:flex-row gap-3">
+                    <a href="https://line.me/R/ti/p/@369ttuik" target="_blank" rel="noopener" class="px-7 py-3.5 rounded-xl bg-[#06c755] hover:bg-[#05b34c] text-white font-bold text-center transition shadow">ทักไลน์ ขอลองด้วยเมนูร้านคุณ</a>
+                    <a href="index.html#live-demo" class="px-7 py-3.5 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-medium text-center transition">ดูร้านตัวอย่างตอบแชต</a>
+                </div>
+                <p class="mt-4 text-sm text-slate-500">ส่งเมนูร้านมา ผมทำบอทของร้านคุณให้ลองก่อน ไม่ต้องจ่ายก่อน</p>
+            </div>
+        </section>
+
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 pb-16 prose-nb">
+
+            <h2>ปัญหาที่ร้านเล็บเจอทุกวัน</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><strong>ตอบแชตไม่ได้ตอนกำลังทำเล็บ</strong> มือเปื้อนสี จับมือถือไม่ได้ ลูกค้าที่ทักมาถามคิวต้องรอ บางคนรอไม่ไหวก็ไปจองร้านอื่น</li>
+                <li><strong>คุยหลายรอบกว่าจะได้คิวเดียว</strong> ต้องถามวัน เวลา ชื่อ เบอร์ บริการ และ "มีถอดสีเก่าไหม" ทีละข้อ</li>
+                <li><strong>คิวชนเพราะจดหลายที่</strong> คิวจาก LINE, Facebook และโทรศัพท์ อยู่คนละที่ ช่างอีกคนไม่รู้ว่ารับไปแล้ว</li>
+                <li><strong>บริการใช้เวลาไม่เท่ากัน</strong> ทาสีเจลกับต่อเล็บใช้เวลาต่างกันมาก ถ้าเว้นช่วงผิด คิวถัดไปก็รอนาน</li>
+            </ul>
+
+            <h2>ระบบทำงานอย่างไร</h2>
+            <ol class="list-decimal pl-5 space-y-3">
+                <li><strong>ลูกค้าทักใน LINE OA เดิมของร้าน</strong> ไม่ต้องโหลดแอปใหม่ เพื่อนและแชตเดิมยังอยู่ครบ</li>
+                <li><strong>บอทถามข้อมูลที่ต้องใช้จองให้ครบ</strong> บริการ วัน เวลา ชื่อ และเบอร์ ลูกค้าพิมพ์แบบที่คุยกันปกติได้ เช่น "พรุ่งนี้บ่ายสองทาสีเจลมือค่ะ"</li>
+                <li><strong>สรุปให้ลูกค้ากดยืนยัน</strong> มีปุ่ม ✅ ยืนยันจอง และ ✏️ แก้ไข ลูกค้าไม่ต้องพิมพ์ซ้ำ</li>
+                <li><strong>ระบบเช็กคิวว่างก่อนยืนยัน แล้วบันทึกลงชีตของร้าน</strong> แอดมินได้รับแจ้งเตือนใน LINE เมื่อมีคิวใหม่</li>
+            </ol>
+            <p class="mt-4">ลูกค้าขอยกเลิกผ่านแชตได้ โดยระบบจะถามยืนยันอีกครั้งก่อนยกเลิก ส่วนแถวในชีตจะเปลี่ยนสถานะเป็น "ยกเลิกแล้ว" ไม่หายไปไหน</p>
+
+            <h2>ตั้งค่าให้เข้ากับร้านเล็บ</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><strong>เวลาของแต่ละบริการ</strong> เช่น ทาสีเจลมือ 45 นาที ต่อเล็บเจล 1 ชั่วโมงครึ่ง ระบบจะเว้นคิวตามเวลาจริงของบริการนั้น</li>
+                <li><strong>รับลูกค้าพร้อมกันได้ตามจำนวนช่าง</strong> ร้านที่มีช่าง 2 คน รับ 2 คิวในเวลาเดียวกันได้ ส่วนคิวที่ 3 ระบบจะไม่รับ</li>
+                <li><strong>ราคาและโปรโมชันแก้เองได้ใน Google Sheets</strong> ไม่ต้องแก้โค้ด บอทจะใช้ข้อมูลใหม่ภายในไม่กี่นาที</li>
+                <li><strong>ไม่รู้ก็ไม่เดา</strong> คำถามที่ไม่มีในข้อมูลร้าน บอทจะส่งต่อให้คนในร้านตอบ</li>
+            </ul>
+
+            <h2>ตัวอย่างแชต</h2>
+            <p class="text-sm">ตัวอย่างจาก Nailly Studio ซึ่งเป็น <strong>ร้านตัวอย่าง</strong> ที่ผมสร้างไว้ทดลองระบบ ไม่ใช่ร้านจริง</p>
+            <div class="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:p-6 space-y-3 text-sm max-w-xl">
+                <div class="ml-auto max-w-[80%] bg-[#06c755] text-white px-4 py-2.5 rounded-2xl rounded-tr-none w-fit">พรุ่งนี้บ่ายสองว่างไหมคะ อยากทาสีเจลมือ</div>
+                <div class="max-w-[85%] bg-white border border-slate-200 px-4 py-2.5 rounded-2xl rounded-tl-none w-fit leading-relaxed">ได้เลยค่ะ ขอชื่อและเบอร์โทรสำหรับจองคิวหน่อยนะคะ</div>
+                <div class="ml-auto max-w-[80%] bg-[#06c755] text-white px-4 py-2.5 rounded-2xl rounded-tr-none w-fit">มายด์ค่ะ 08x-xxx-xxxx</div>
+                <div class="max-w-[85%] bg-white border border-slate-200 px-4 py-2.5 rounded-2xl rounded-tl-none w-fit leading-relaxed">สรุปการจองค่ะ<br>บริการ: ทาสีเจลมือ<br>วันที่: พรุ่งนี้ 14:00<br>ชื่อ: มายด์<br>กดยืนยันได้เลยค่ะ</div>
+                <div class="flex gap-2"><span class="px-3 py-1.5 rounded-full border border-sky-300 bg-white text-sky-700 text-xs">✅ ยืนยันจอง</span><span class="px-3 py-1.5 rounded-full border border-slate-300 bg-white text-slate-600 text-xs">✏️ แก้ไข</span></div>
+            </div>
+            <p class="mt-3 text-sm">ลองคุยกับร้านตัวอย่างได้ที่ <a href="index.html#live-demo" class="text-sky-700 underline">หน้า Demo</a></p>
+
+            <h2>สิ่งที่ยังไม่มี (บอกไว้ก่อน)</h2>
+            <ul class="list-disc pl-5 space-y-2">
+                <li><strong>ยังเลือกช่างรายคนไม่ได้</strong> ตอนนี้ระบบนับจำนวนช่างรวม ถ้าร้านคุณต้องการฟีเจอร์นี้ บอกผมได้เลย</li>
+                <li><strong>การเตือนนัดก่อนถึงวันเป็นฟีเจอร์เสริม</strong> ข้อความเตือนนัดนับโควตาข้อความของ LINE OA ร้าน ผมจะคำนวณโควตาให้ดูก่อนเปิดใช้</li>
+                <li><strong>ใช้กับแชต LINE เท่านั้น</strong> ข้อความที่ทักมาทาง Facebook หรือ IG ยังต้องตอบเองเหมือนเดิม</li>
+            </ul>
+
+            <h2>คำถามที่พบบ่อย</h2>
+            <h3>ต้องมี LINE OA ก่อนไหม?</h3>
+            <p>ต้องมีครับ ถ้าร้านใช้ LINE ส่วนตัวอยู่ สามารถสมัคร LINE Official Account ได้ฟรี แล้วผมช่วยเชื่อมระบบให้ ถ้ามี LINE OA อยู่แล้ว ก็ใช้บัญชีเดิมได้เลย</p>
+            <h3>ข้อความที่บอทตอบ กินโควตาข้อความของร้านไหม?</h3>
+            <p>ข้อความที่บอทตอบกลับลูกค้าในแชตไม่นับโควตาข้อความของ LINE OA ส่วนข้อความที่ร้านส่งหาลูกค้าเอง เช่น บรอดแคสต์หรือเตือนนัด จะนับโควตาตามแพ็กเกจ LINE OA ของร้าน</p>
+            <h3>ข้อมูลลูกค้าเก็บไว้ที่ไหน?</h3>
+            <p>รายการจองบันทึกลง Google Sheets ของร้าน ร้านเป็นเจ้าของข้อมูล ข้อมูลของแต่ละร้านแยกจากกัน และใช้เพื่อให้บริการร้านนั้นเท่านั้น อ่านรายละเอียดได้ใน <a href="privacy.html" class="text-sky-700 underline">นโยบายความเป็นส่วนตัว</a></p>
+            <h3>ราคาเท่าไหร่?</h3>
+            <p>ค่าติดตั้งเริ่มต้น 1,500 บาท (บอทตอบคำถามจากข้อมูลร้าน) แพ็กเกจที่มีระบบจองคิวและเชื่อม Google Sheets คิดราคาตามขอบเขตงาน ค่ารายเดือนเป็นราคาเหมาจ่ายตายตัว ผมจะแจ้งเป็นตัวเลขชัดเจนก่อนเริ่มงาน และไม่มีบวกเพิ่มทีหลัง เดือนแรกจ่ายหลังระบบใช้งานได้จริง</p>
+            <h3>ต่างจากตอบอัตโนมัติฟรีของ LINE OA อย่างไร?</h3>
+            <p>ตอบอัตโนมัติของ LINE OA ตอบตามคำที่ตั้งไว้ และรับจองคิวไม่ได้ ผมเขียนเปรียบเทียบไว้ละเอียดที่ <a href="line-oa-auto-reply-vs-booking.html" class="text-sky-700 underline">ตอบอัตโนมัติ LINE OA กับระบบจองคิว ต่างกันอย่างไร</a></p>
+        </div>
+
+        <section class="bg-gradient-to-br from-sky-900 via-sky-800 to-slate-900 text-white">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 py-14 text-center">
+                <h2 class="text-2xl sm:text-3xl font-bold">ส่งเมนูร้านมา ผมทำบอทของร้านคุณให้ลองก่อน</h2>
+                <p class="mt-3 text-sky-100">ไม่ต้องจ่ายก่อน คุยกับคนที่ทำระบบโดยตรง</p>
+                <a href="https://line.me/R/ti/p/@369ttuik" target="_blank" rel="noopener" class="inline-block mt-7 px-9 py-4 rounded-xl bg-[#06c755] hover:bg-[#05b34c] text-white font-bold text-lg transition shadow-lg">ทักไลน์ Next Brain</a>
+                <p class="mt-4 text-sm text-sky-100">หรืออีเมล <a href="mailto:contact@nextbrainth.com" class="underline hover:text-white">contact@nextbrainth.com</a></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-slate-950 text-slate-400 py-8 text-xs">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row gap-3 justify-between">
+            <span>© Next Brain · จองคิวบน LINE</span>
+            <span class="flex gap-4"><a href="index.html" class="hover:text-white">หน้าแรก</a><a href="line-oa-auto-reply-vs-booking.html" class="hover:text-white">เปรียบเทียบระบบ</a><a href="privacy.html" class="hover:text-white">ความเป็นส่วนตัว</a></span>
+        </div>
+    </footer>
+</body>
+</html>
